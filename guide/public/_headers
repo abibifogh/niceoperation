@@ -1,8 +1,13 @@
 # The guide fetches nothing from anywhere: fonts are embedded as data URIs and
-# there is no analytics, no CDN, no tracker. That lets the policy below be
+# there is no CDN and no third-party tracker. That lets the policy below be
 # about as tight as a policy with JavaScript in it can be.
+#
+# connect-src 'self' is the one opening, and it is there for the visit beacon:
+# the page posts one small count to /api/hit on our own domain. Without it,
+# default-src 'none' also forbids that request, the browser drops it silently,
+# and the portal's traffic tab stays empty forever.
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=(), interest-cohort=()
