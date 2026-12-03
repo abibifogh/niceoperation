@@ -3,3 +3,6 @@ Allow: /
 
 # The portal. Behind a login, but no reason to crawl it either.
 Disallow: /admin
+
+# A design draft, not part of the guide.
+Disallow: /mockup.html
