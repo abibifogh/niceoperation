@@ -43,13 +43,24 @@ Red appears in exactly one place: anything open around the clock.
 | **Drivers we trust** | Name, car, the trips they like, what they will bend on, languages, how long they have been on the list, and typical prices. Call and WhatsApp, the WhatsApp message already written. A destination row built from the drivers' own routes filters them. Managed from the portal; the section hides itself when the list is empty. |
 | **Ground rules** | Money, tro-tros, stations, taxis, paperwork, health, phones, safety, haggling, manners, food, packing and costs. Plus twelve words of Twi, Ga and Ewe. |
 
-It works offline. Once the page has loaded it makes **no network request of any
-kind**, including when a guest rates a place or suggests one: a rating is
-written to their own phone, and a suggestion is handed to WhatsApp or their
-mail app as a prepared message for them to send. Nothing is posted from the
-page and nothing about a guest is stored anywhere but their own browser: Open Sans and Lora are embedded as subset WOFF2 data URIs, and the
-seals and both icons are base64 data URIs. That is deliberate. Guests read this on one bar of signal in a
-tro-tro, and on hostel wi-fi that is doing its best.
+It works offline, and the page says so at the top and in the footer. Everything
+the guide needs is inside the one page: Open Sans and Lora are embedded as
+subset WOFF2 data URIs, and the seals and both icons are base64 data URIs. Once
+it has loaded, nothing on it needs a connection except the links that leave the
+page (Maps, WhatsApp, email and booking).
+
+`public/sw.js` is a small service worker that keeps a copy of the page on the
+guest's phone, so the guide also opens with no signal after the first visit.
+Online, the page always comes from the network and the saved copy is refreshed;
+offline, or when the network takes more than four seconds, the saved copy is
+shown. It only handles the guide's own front page. The portal, the visit
+counter and every other address go straight to the network.
+
+The page sends one thing: a single visit count to our own domain (see the
+portal section). A rating is written to the guest's own phone, and a suggestion
+is handed to WhatsApp or their mail app as a prepared message for them to send.
+That is deliberate. Guests read this on one bar of signal in a tro-tro, and on
+hostel wi-fi that is doing its best.
 
 ## The design
 

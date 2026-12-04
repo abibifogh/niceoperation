@@ -6,8 +6,11 @@
 # the page posts one small count to /api/hit on our own domain. Without it,
 # default-src 'none' also forbids that request, the browser drops it silently,
 # and the portal's traffic tab stays empty forever.
+#
+# worker-src 'self' lets the page register /sw.js, the small file that keeps a
+# copy of the guide on the phone so it opens with no signal.
 /*
-  Content-Security-Policy: default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; connect-src 'self'; worker-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=(), interest-cohort=()

@@ -274,13 +274,13 @@ function form(d) {
       f("Where they like going <span class=\\"opt\\">commas between</span>", "runs", (d.runs || []).join(", "), "Airport, Cape Coast, Kumasi", 1) +
       f("Languages", "langs", d.langs, "English, Twi") +
       f("On your list since", "since", d.since, "2019") +
-      '<div><label for="fstar">How hard do you vouch?</label><select id="fstar">' +
+      '<div><label for="fstar">How strongly do you recommend them?</label><select id="fstar">' +
         [1, 2, 3].map(function (v) {
           return '<option value="' + v + '"' + (Number(d.star || 2) === v ? " selected" : "") + '>' +
-                 "★".repeat(v) + " " + ["", "worth knowing", "we recommend", "we insist"][v] + "</option>"; }).join("") +
+                 "★".repeat(v) + " " + ["", "good", "very good", "our favourite"][v] + "</option>"; }).join("") +
       "</select></div>" +
       '<div class="wide"><label for="fflex">What are they flexible about?</label>' +
-        '<textarea id="fflex" maxlength="900" placeholder="Will wait while you visit a site and take you on. Answers at four in the morning for airport runs.">' +
+        '<textarea id="fflex" maxlength="900" placeholder="Happy to wait while you visit a place. Picks up early for airport trips.">' +
         esc(d.flex) + "</textarea></div>" +
     "</div>" +
     '<h3 style="margin:1.4rem 0 .5rem">Typical prices</h3>' +
@@ -288,7 +288,7 @@ function form(d) {
     '<button class="btn" type="button" id="addRate" style="margin-top:.4rem">Add a price</button>' +
     '<div style="margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--line2)">' +
       '<label><input type="checkbox" id="fvia" style="width:auto;margin-right:.4rem"' +
-        (d.via ? " checked" : "") + '>Do not print their number. Guests ask reception for it.</label>' +
+        (d.via ? " checked" : "") + '>Hide their number. Guests will ask reception for it.</label>' +
       '<label style="margin-top:.5rem"><input type="checkbox" id="flive" style="width:auto;margin-right:.4rem"' +
         (d.live ? " checked" : "") + '>Show on the guide</label>' +
     "</div>" +

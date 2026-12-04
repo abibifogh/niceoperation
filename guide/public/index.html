@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>somewhere nice field guide</title>
-<meta name="description" content="Where to go in Accra and the rest of Ghana, sorted by what you like and how far it is from 9 Cotton Avenue. Fares, stations and real costs, from the people who work at the hostel.">
+<meta name="description" content="Where to go in Accra and the rest of Ghana, sorted by what you like and how far it is from 9 Cotton Avenue. Fares, stations and costs, from the people who work at the hostel. Works offline once it has loaded.">
 <meta name="theme-color" content="#FFFFFF">
 <!-- The seal itself, not a redrawing of it. The tab icon is the emblem alone,
      because the full stamp with its wordmark is unreadable at 16 pixels. -->
@@ -141,6 +141,12 @@ h4{font-size:1.1rem}
   background:var(--sunk);border-radius:100px;padding:.4rem 1.05rem;
   font-size:.86rem;color:var(--ink-2);text-align:left;max-width:62ch;
 }
+.offline{display:inline-flex;align-items:flex-start;gap:.5rem;max-width:46ch;margin:1.15rem auto 0;
+  padding:.55rem .95rem;border:1px solid var(--line-3);border-radius:14px;background:var(--paper);
+  font-size:.9rem;line-height:1.45;color:var(--ink-2);text-align:left}
+.offline svg{flex:none;margin-top:.2rem;color:var(--green-fill)}
+.offline b{color:var(--brown);font-weight:600}
+.offline.is-off{border-color:var(--green-fill);background:#EEF3EC}
 .now i{width:7px;height:7px;border-radius:50%;background:var(--green-fill);flex:none;margin-top:.52rem}
 .now b{color:var(--brown);font-weight:600}
 .now-clock{font-weight:600;color:var(--brown);white-space:nowrap}
@@ -656,10 +662,11 @@ table.cal tr.is-now .mon{font-weight:600}
       <p class="now"><i aria-hidden="true"></i><span><span class="now-clock" id="clock"></span>
         <span id="nowMsg"></span></span></p>
       <h1>Where should<br>you go today?</h1>
-      <p class="sub">Tell us what you are into. We will tell you where to go, how to get there
-      from our gate, and what it costs.</p>
-      <noscript><p class="noscript">This guide sorts <b id="countPlaces">73</b> places by what you
-      like, so it needs JavaScript. Everything below still reads without it.</p></noscript>
+      <p class="sub">Pick what you like. We'll show you where to go, how to get there from the
+      hostel and what it costs.</p>
+      <p class="offline" id="offline"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b id="offlineLead">Works offline.</b> <span id="offlineMsg">Once this page has loaded, you can use it without internet or data.</span></span></p>
+      <noscript><p class="noscript">This guide needs JavaScript to sort its <b id="countPlaces">73</b> places by what you
+      like. You can still read everything below without it.</p></noscript>
     </div>
   </section>
 
@@ -667,7 +674,7 @@ table.cal tr.is-now .mon{font-weight:600}
     <div class="wrap">
       <ul class="tiles" id="chips"></ul>
       <div class="askrow">
-        <button class="linky" type="button" id="moreBtn" aria-expanded="false" aria-controls="more">How long have you got?</button>
+        <button class="linky" type="button" id="moreBtn" aria-expanded="false" aria-controls="more">How much time do you have?</button>
         <button class="linky" type="button" id="clearBtn" hidden>Clear all</button>
       </div>
       <div class="more" id="more" hidden>
@@ -686,19 +693,19 @@ table.cal tr.is-now .mon{font-weight:600}
         <h3 id="pickReadout"></h3>
         <div class="sorter" id="sortSeg" role="group" aria-label="Sort order"></div>
       </div>
-      <p class="money-note">Every amount is <b>transport and entry fees</b>. Your bed and your
-      food are not counted.</p>
+      <p class="money-note">All prices are for <b>transport and entry fees</b>. They don't include your bed
+      or your food.</p>
       <div id="listOut"></div>
       <p class="lede" style="margin-top:2rem">Been to any of these? Open a card and rate it.
-      Know somewhere we have missed? <a href="#tellus">Tell us about it</a>.</p>
+      Know a place we've missed? <a href="#tellus">Tell us about it</a>.</p>
     </div>
   </section>
 
   <section class="sec band" id="map">
     <div class="wrap">
-      <h2>Where things actually are</h2>
-      <p class="lede">The gold star is your bed. The rings are 2, 5, 10 and 20 km from the front
-      gate, so you can see at a glance whether something is a walk or a night on a bus.</p>
+      <h2>Map</h2>
+      <p class="lede">The gold star is the hostel. The rings show 2, 5, 10 and 20 km from our gate,
+      so you can see how far away each place is.</p>
       <div class="map-tabs">
         <div class="seg" role="group" aria-label="Map view">
           <button type="button" class="mapTab" data-view="accra" aria-pressed="true">Accra</button>
@@ -720,7 +727,7 @@ table.cal tr.is-now .mon{font-weight:600}
           <div class="spotcard" id="spotcard">
             <h3>Tap a pin</h3>
             <p class="where">Or pick an interest above</p>
-            <p>Every pin carries the fare, the station and the walking time from our gate.</p>
+            <p>Tap any pin to see what it costs and how to get there from our gate.</p>
           </div>
         </div>
       </div>
@@ -732,8 +739,8 @@ table.cal tr.is-now .mon{font-weight:600}
   <section class="sec" id="routes">
     <div class="wrap">
       <h2>Or follow a route</h2>
-      <p class="lede"><b id="countRoutes">7</b> loops we already know work, day by day. Every
-      amount is transport and entry fees for the whole route.</p>
+      <p class="lede"><b id="countRoutes">7</b> ready-made trips, planned day by day. Prices are
+      transport and entry fees for the whole route.</p>
       <div class="routes" id="routesOut"></div>
     </div>
   </section>
@@ -755,15 +762,14 @@ table.cal tr.is-now .mon{font-weight:600}
         </details>
 
         <details class="fold" id="nearby">
-          <summary><span>Cash, chemists and hospitals</span><small>Nearest to the gate first</small></summary>
+          <summary><span>Cash, chemists and hospitals</span><small>Nearest to the hostel first</small></summary>
           <div class="fold-body">
-            <p class="urgent"><b>112</b><span>All emergencies, from any phone, free. Police <b>191</b>,
-            ambulance <b>193</b>, fire <b>192</b>. Tell reception as well: we can usually get to you
-            faster than a service can.</span></p>
+            <p class="urgent"><b>112</b><span>Call this number for any emergency. It's free from any phone. Police <b>191</b>,
+            ambulance <b>193</b>, fire <b>192</b>. Tell reception too, because we can often get to
+            you faster.</span></p>
             <div id="nearbyOut"></div>
-            <p class="map-caption">Positions are close enough for a taxi driver and for the walking
-            times above, not surveyed. The map links search by name, so they land on the right door
-            even where our coordinate is a few streets out.</p>
+            <p class="map-caption">The positions and walking times are approximate. The Maps links search by
+            name, so they should take you to the right place.</p>
           </div>
         </details>
 
@@ -774,166 +780,166 @@ table.cal tr.is-now .mon{font-weight:600}
       <article style="--c:var(--gold-fill)">
         <h3>Money</h3>
         <ul>
-          <li>The currency is the <strong>cedi (GHS)</strong>, written <code>GH₵</code>. It moves a lot, so check the rate the day you arrive rather than trusting a blog.</li>
-          <li><strong>Cash is still king</strong> outside malls and hotels. Tro-tros, chop bars, markets, park gates and taxis are cash only.</li>
-          <li>Break your notes early. Nobody at a roadside stall can change a 200. Hoard <strong>1, 2, 5 and 10 cedi notes</strong>. That is what a tro-tro fare looks like.</li>
-          <li><strong>Mobile money (MoMo)</strong> runs the country. If you're staying more than a fortnight, register MTN MoMo with your SIM and passport; you can then pay for almost anything by phone.</li>
-          <li>ATMs: use ones inside bank branches or malls, in daylight. Ecobank, Stanbic, Absa and GCB take foreign cards. Withdraw at the <strong>airport arrivals hall</strong> before you step outside.</li>
-          <li>Tipping is not obligatory. Rounding up, or 10% in a sit-down restaurant, is generous and normal.</li>
+          <li>The currency is the <strong>cedi (GHS)</strong>, written <code>GH₵</code>. The exchange rate changes a lot, so check it on the day you arrive.</li>
+          <li><strong>You'll need cash</strong> almost everywhere outside malls and hotels. Tro-tros, chop bars, markets, park gates and taxis only take cash.</li>
+          <li>Get small notes as soon as you can. Roadside sellers usually can't change a 200. Keep plenty of <strong>1, 2, 5 and 10 cedi notes</strong> for tro-tro fares.</li>
+          <li><strong>Mobile money (MoMo)</strong> is used everywhere. If you're staying more than two weeks, register MTN MoMo with your SIM and passport, and you can pay for most things by phone.</li>
+          <li>Use ATMs at bank branches or malls, in daylight. Ecobank, Stanbic, Absa and GCB take foreign cards. It's a good idea to withdraw some cash in the <strong>airport arrivals hall</strong> before you leave the building.</li>
+          <li>You don't have to tip. Rounding up the bill, or leaving 10% in a restaurant, is appreciated.</li>
         </ul>
       </article>
 
       <article style="--c:var(--red-fill)">
-        <h3>Tro-tro, in one card</h3>
+        <h3>How tro-tros work</h3>
         <ul>
-          <li>A tro-tro is a minibus with a fixed route, no timetable, and a <strong>mate</strong> hanging out of the door shouting the destination.</li>
-          <li>It leaves when it is full. Not before. This is not negotiable and getting annoyed about it changes nothing.</li>
-          <li>Hand signals from the roadside: index finger <strong>down</strong> means "somewhere local"; a circling finger means <strong>Circle</strong>; pointing straight ahead means "along this road".</li>
-          <li>Pay the mate once you're moving. Say your stop when you get in. Fares inside Accra run roughly <strong>GH₵ 3–15</strong>.</li>
-          <li>To get off, shout <strong>"Mate, bus stop!"</strong> in good time, a block early rather than as you pass it.</li>
-          <li>Keep your bag on your lap. Sit near the front if you're carrying a big pack; the back row is where you get wedged.</li>
+          <li>A tro-tro is a minibus that runs a fixed route with no timetable. The <strong>mate</strong> leans out of the door and shouts where it's going.</li>
+          <li>It leaves when it's full, so sometimes you'll wait a while.</li>
+          <li>People use hand signals at the roadside. Pointing <strong>down</strong> means somewhere nearby, drawing a circle means <strong>Circle</strong>, and pointing straight ahead means further along this road.</li>
+          <li>Tell the mate your stop when you get in, and pay once you're moving. Fares inside Accra are roughly <strong>GH₵ 3–15</strong>.</li>
+          <li>To get off, call out <strong>"Mate, bus stop!"</strong> a little before your stop.</li>
+          <li>Keep your bag on your lap. If you have a big backpack, sit near the front, because the back row is a tight squeeze.</li>
         </ul>
       </article>
 
       <article style="--c:var(--teal-fill)">
-        <h3>The stations you'll use</h3>
+        <h3>Stations you'll use</h3>
         <ul>
-          <li><strong>Kwame Nkrumah Circle</strong>: 10–12 min walk from our gate. Everything inside Accra, plus <strong>Neoplan station</strong> for Kumasi, Techiman, Tamale, Wa and Bolgatanga.</li>
-          <li><strong>Kaneshie</strong>: going west to Winneba, Cape Coast and Takoradi.</li>
-          <li><strong>Tudu &amp; Tema Station</strong> (Accra Central): going east to Akosombo, Ho, Hohoe, Ada, Aflao.</li>
-          <li><strong>37 Station</strong> (by the Military Hospital): Aburi, Madina, Legon, Koforidua.</li>
-          <li>For long distance, the coach companies beat tro-tros for comfort and safety: <strong>VIP</strong> and <strong>OA</strong> from Circle, <strong>STC</strong> from Circle and Tudu. Buy the ticket the day before for anything past Kumasi.</li>
-          <li>Take the day bus, not the night bus. You see the country and you avoid the one genuinely risky thing about Ghanaian roads.</li>
+          <li><strong>Kwame Nkrumah Circle</strong>: 10–12 minutes' walk from our gate. Tro-tros to everywhere in Accra, plus <strong>Neoplan station</strong> for Kumasi, Techiman, Tamale, Wa and Bolgatanga.</li>
+          <li><strong>Kaneshie</strong>: for going west to Winneba, Cape Coast and Takoradi.</li>
+          <li><strong>Tudu &amp; Tema Station</strong> (Accra Central): for going east to Akosombo, Ho, Hohoe, Ada and Aflao.</li>
+          <li><strong>37 Station</strong> (by the Military Hospital): for Aburi, Madina, Legon and Koforidua.</li>
+          <li>For long trips, coaches are safer and more comfortable than tro-tros. <strong>VIP</strong> and <strong>OA</strong> leave from Circle, and <strong>STC</strong> leaves from Circle and Tudu. For anywhere beyond Kumasi, buy your ticket the day before.</li>
+          <li>Travel by day if you can. You'll see more, and the roads are safer in daylight.</li>
         </ul>
       </article>
 
       <article style="--c:var(--plum-fill)">
         <h3>Taxis, Bolt and Uber</h3>
         <ul>
-          <li><strong>Bolt</strong> and <strong>Uber</strong> both work all over Accra and are the easy default. The price shows before you accept.</li>
-          <li>Known trick: a driver accepts, then calls asking you to cancel and pay cash at a higher price. Decline and rebook. Reception will tell you the fair fare for any trip.</li>
-          <li>Street taxis have no meters. <strong>Agree the price before you sit down</strong>, and say the number out loud twice.</li>
-          <li>A shared taxi ("dropping" is the private one; the shared one runs a route like a tro-tro) is cheaper than either.</li>
-          <li>Airport to here is about 25–40 minutes depending on traffic. Ask us to arrange a pickup and you skip the entire kerbside negotiation.</li>
+          <li><strong>Bolt</strong> and <strong>Uber</strong> both work across Accra and are the easiest option. You see the price before you book.</li>
+          <li>Sometimes a driver accepts the ride, then calls and asks you to cancel and pay more in cash. Just say no and book another one. Reception can tell you the fair price for any trip.</li>
+          <li>Street taxis don't have meters. <strong>Agree the price before you get in</strong>, and repeat it so you're both clear.</li>
+          <li>A shared taxi runs a fixed route like a tro-tro and is the cheapest option. A private taxi is called a "dropping".</li>
+          <li>The airport is about 25–40 minutes from here, depending on traffic. We can arrange a pickup for you, so you don't have to bargain at the airport.</li>
         </ul>
       </article>
 
       <article style="--c:var(--green-fill)">
         <h3>Paperwork &amp; health</h3>
         <ul>
-          <li><strong>Yellow fever certificate is mandatory.</strong> It is checked on arrival at Kotoka. No card, no entry.</li>
-          <li>Most nationalities need a <strong>visa before travel</strong>. Apply through the e-visa system or a Ghanaian mission. Visa on arrival exists but needs pre-approval; don't gamble on it.</li>
-          <li>Ghana is <strong>malarial year-round</strong>. Take the prophylaxis, use the repellent at dusk, sleep under the net.</li>
-          <li>Drink <strong>sachet or bottled water</strong>, never the tap. Sachets ("pure water") cost small change and are sold everywhere. Bite the corner off.</li>
-          <li>Pharmacies are good, everywhere, and cheap. Carry oral rehydration salts.</li>
-          <li>Emergencies: <strong>112</strong> for everything, <strong>191</strong> police, <strong>193</strong> ambulance. Reception is awake all night.</li>
+          <li><strong>You must have a yellow fever certificate.</strong> It's checked when you arrive at Kotoka airport, and you can't enter without it.</li>
+          <li>Most nationalities need a <strong>visa before they travel</strong>. Apply through the e-visa system or a Ghanaian embassy. Visa on arrival needs approval in advance, so don't rely on it.</li>
+          <li>There is <strong>malaria all year</strong>. Take your malaria tablets, use repellent in the evening and sleep under the net.</li>
+          <li>Drink <strong>bottled or sachet water</strong>, not tap water. Sachets ("pure water") are very cheap and sold everywhere. You bite off a corner to drink.</li>
+          <li>Pharmacies are easy to find and not expensive. It's worth carrying oral rehydration salts.</li>
+          <li>In an emergency, call <strong>112</strong>. Police are on <strong>191</strong> and the ambulance is on <strong>193</strong>. Reception is open all night.</li>
         </ul>
       </article>
 
       <article style="--c:var(--clay-fill)">
         <h3>Phone &amp; data</h3>
         <ul>
-          <li>Buy an <strong>MTN</strong> SIM. Best coverage by a distance, and the only one you'll trust north of Tamale. Vodafone/Telecel and AirtelTigo are the alternatives.</li>
-          <li>Registration is required: <strong>bring your passport</strong> and get it done at a proper MTN shop, not a roadside table.</li>
-          <li>Data is cheap. A month of enough-for-maps costs less than one beer at home.</li>
-          <li>Nobody will phone you from MTN asking for a code. That is the country's most common scam. <strong>Never read a six-digit code down the phone.</strong></li>
-          <li>Download offline maps for the regions you're heading to before you leave Accra.</li>
+          <li>We recommend an <strong>MTN</strong> SIM. It has the best coverage, especially in the north. Vodafone/Telecel and AirtelTigo are the other networks.</li>
+          <li>You have to register your SIM, so <strong>bring your passport</strong>. Do it at an official MTN shop, not at a roadside table.</li>
+          <li>Data is cheap. A month of data for maps and messaging costs very little.</li>
+          <li>MTN will never call you and ask for a code. This is a very common scam. <strong>Never read out a six-digit code to anyone on the phone.</strong></li>
+          <li>Download offline maps for the places you're visiting before you leave Accra.</li>
         </ul>
       </article>
 
       <article style="--c:var(--gold-fill)">
-        <h3>Sense, not fear</h3>
+        <h3>Staying safe</h3>
         <ul>
-          <li>Ghana is peaceful and Ghanaians are, as a rule, actively helpful to strangers. The risks are petty, not dramatic.</li>
-          <li><strong>After dark, take a car.</strong> Not because of crime so much as because pavements, drains and street lighting are unreliable.</li>
-          <li>Don't walk on empty beaches alone, day or night. Beaches are the one place travellers get relieved of their phones.</li>
-          <li>Carry a photocopy of your passport; leave the real one in the locker by your bed.</li>
-          <li><strong>Never photograph</strong> military posts, the airport, police, or the seat of government. Ask before photographing people. Most will say yes, warmly.</li>
-          <li>Solo women travel here comfortably. On a tro-tro, sit next to another woman; you will find yourself quietly looked after.</li>
+          <li>Ghana is peaceful, and people are usually happy to help visitors. The main risk is petty theft.</li>
+          <li><strong>Take a car after dark.</strong> This is mostly because of open drains, broken pavements and poor street lighting.</li>
+          <li>Don't walk alone on empty beaches, day or night. That's where most phone thefts from travellers happen.</li>
+          <li>Carry a photocopy of your passport and leave the real one in your locker.</li>
+          <li><strong>Don't take photos</strong> of military posts, the airport, police or government buildings. Ask before you photograph people. Most will happily say yes.</li>
+          <li>Many women travel alone in Ghana without problems. On a tro-tro, it's a good idea to sit next to another woman.</li>
         </ul>
       </article>
 
       <article style="--c:var(--red-fill)">
-        <h3>Haggling, properly</h3>
+        <h3>Bargaining</h3>
         <ul>
-          <li>Fixed prices exist in shops and supermarkets. Markets, craft stalls and taxis are negotiable. Park fees, museums and tro-tros are <strong>not</strong>.</li>
-          <li>Greet first. <em>Always</em> greet first. Launching straight into a price is the rudest thing a visitor does here.</li>
-          <li>Ask the price, look mildly wounded, name about <strong>half</strong>, settle somewhere near two-thirds. Smile the whole time. It is a conversation, not a fight.</li>
-          <li>Walking away slowly is a legitimate move and often ends the negotiation in your favour.</li>
-          <li>Know when to stop. Arguing over two cedis with someone who makes them by hand is a bad look and everyone watching agrees.</li>
+          <li>Shops and supermarkets have fixed prices. You can bargain in markets, at craft stalls and with taxis. You <strong>can't</strong> bargain for park fees, museums or tro-tro fares.</li>
+          <li><em>Always</em> greet the seller first. Asking the price without saying hello is seen as rude.</li>
+          <li>Ask the price, offer about <strong>half</strong>, and expect to agree on around two-thirds. Keep it friendly and smile.</li>
+          <li>It's fine to walk away slowly. Often the seller will call you back with a better price.</li>
+          <li>Don't push too hard over one or two cedis. It means more to the seller than it does to you.</li>
         </ul>
       </article>
 
       <article style="--c:var(--teal-fill)">
-        <h3>Manners that matter</h3>
+        <h3>Local manners</h3>
         <ul>
-          <li><strong>Right hand only</strong> for giving, receiving, eating and waving. The left is considered unclean. This one is not optional.</li>
-          <li>Greet everybody. Shake hands moving <strong>left to right</strong> around a group. The Ghanaian finger-snap handshake will be taught to you, badly, within a week.</li>
-          <li>Ask before you photograph a person, a shrine, or a funeral.</li>
-          <li>Saturdays are for funerals: red and black cloth, brass bands, hundreds of people. They are public, they are festive, and being invited to one is a compliment. Dress dark and go.</li>
-          <li>Fridays are for wearing something Ghanaian. Buy a shirt at Makola and join in.</li>
-          <li>Being called <strong>"obroni"</strong> (Twi) or <strong>"blofonyo"</strong> (Ga) in the street is not an insult. It just means foreigner. Wave back.</li>
+          <li>Use your <strong>right hand</strong> to give, receive, eat and wave. Using the left hand is considered rude, so please take this one seriously.</li>
+          <li>Greet everyone. In a group, shake hands from <strong>right to left</strong>, starting with the person on your right. Someone will teach you the handshake that ends with a finger snap.</li>
+          <li>Ask before you photograph a person, a shrine or a funeral.</li>
+          <li>Funerals are held on Saturdays. People wear red and black, there are brass bands, and hundreds of people come. They're public and lively, and it's an honour to be invited. Wear dark clothes and go.</li>
+          <li>On Fridays many people wear Ghanaian fabric. You can buy a shirt at Makola and join in.</li>
+          <li>People may call you <strong>"obroni"</strong> (Twi) or <strong>"blofonyo"</strong> (Ga) in the street. It just means foreigner and isn't an insult. Smile and wave back.</li>
         </ul>
       </article>
 
       <article style="--c:var(--clay-fill)">
-        <h3>Eat this, in this order</h3>
+        <h3>Food to try</h3>
         <ul>
-          <li><strong>Waakye</strong>. Rice and beans stained red by sorghum leaves, with shito, gari, egg, spaghetti and fish, served from a bowl on a table by the road. Breakfast. Non-negotiable.</li>
-          <li><strong>Banku &amp; grilled tilapia</strong>. Fermented corn dough, whole fish, brutal pepper sauce. The national evening.</li>
-          <li><strong>Jollof</strong>. Do not, under any circumstances, say Nigeria's is better.</li>
-          <li><strong>Kelewele</strong>. Ginger-and-chilli fried plantain, sold after dark. The best thing in this country for the money.</li>
-          <li><strong>Red red</strong>. Bean stew in palm oil with fried plantain. Usually vegetarian; ask.</li>
-          <li><strong>Chichinga</strong>. Spiced meat skewers off a roadside grill, dusted with suya spice.</li>
-          <li><strong>Fufu &amp; light soup</strong>. Pounded cassava and plantain. Swallow, don't chew. Eat with your right hand.</li>
-          <li>Wash it down with <strong>sobolo</strong> (hibiscus, ginger, cloves), <strong>asaana</strong>, or a cold Club.</li>
+          <li><strong>Waakye</strong>. Rice and beans cooked with sorghum leaves, served with shito, gari, egg, spaghetti and fish. Sold at roadside tables, mostly for breakfast.</li>
+          <li><strong>Banku &amp; grilled tilapia</strong>. Fermented corn dough with a whole grilled fish and very hot pepper sauce. A favourite evening meal.</li>
+          <li><strong>Jollof</strong>. Spiced tomato rice. Ghanaians are proud of theirs, so it's best not to say Nigeria's is better.</li>
+          <li><strong>Kelewele</strong>. Fried plantain with ginger and chilli, sold after dark. Cheap and delicious.</li>
+          <li><strong>Red red</strong>. Bean stew cooked in palm oil, with fried plantain. It's usually vegetarian, but ask.</li>
+          <li><strong>Chichinga</strong>. Spiced meat skewers from a roadside grill.</li>
+          <li><strong>Fufu &amp; light soup</strong>. Pounded cassava and plantain in soup. You swallow it without chewing, and eat with your right hand.</li>
+          <li>To drink, try <strong>sobolo</strong> (hibiscus, ginger and cloves), <strong>asaana</strong>, or a cold Club beer.</li>
         </ul>
       </article>
 
       <article style="--c:var(--plum-fill)">
         <h3>What to bring</h3>
         <ul>
-          <li>A <strong>head torch</strong>. Power cuts ("dumsor") happen; so do unlit stairwells at waterfalls.</li>
-          <li>Real shoes with grip for Kakum, Afadjato and Wli. Flip-flops will humble you.</li>
-          <li>Long sleeves and trousers for dusk, and something warm for December–February nights in the north.</li>
-          <li>A dry bag if you're heading to Nzulezu, Ada or Mognori. Everything gets wet.</li>
-          <li>A refillable bottle and a filter, so you're not buying twenty sachets a day.</li>
-          <li>Modest clothing for mosques, palaces and villages: shoulders and knees covered, and take your shoes off when told.</li>
-          <li>Leave space. You are going to buy fabric, and then you are going to buy more fabric.</li>
+          <li>A <strong>head torch</strong>. There are power cuts, called "dumsor", and some stairs at waterfalls have no lights.</li>
+          <li>Proper shoes with grip for Kakum, Afadjato and Wli. Flip-flops aren't enough.</li>
+          <li>Long sleeves and trousers for the evenings, and something warm for nights in the north from December to February.</li>
+          <li>A dry bag if you're going to Nzulezu, Ada or Mognori, because things get wet on the boats.</li>
+          <li>A refillable bottle and a water filter, so you don't have to buy lots of sachets.</li>
+          <li>Modest clothes for mosques, palaces and villages. Cover your shoulders and knees, and take your shoes off when asked.</li>
+          <li>Leave some space in your bag. Most people end up buying fabric.</li>
         </ul>
       </article>
 
       <article style="--c:var(--green-fill)">
-        <h3>Costs, honestly</h3>
+        <h3>What things cost</h3>
         <ul>
-          <li>Dorm bed, tro-tros, street food, one site a day: roughly <strong>GH₵ 300–450 a day</strong>.</li>
-          <li>Private room, Bolt everywhere, restaurants, guided tours: roughly <strong>GH₵ 800–1,400 a day</strong>.</li>
-          <li>Street plate of food: GH₵ 25–60. Restaurant main in Osu: GH₵ 90–200. Large beer: GH₵ 25–45.</li>
-          <li>Foreigner entry prices are standard practice at national monuments and parks, usually three to four times the Ghanaian rate. It is posted at the gate, it is not a scam, and arguing gets you nowhere.</li>
-          <li>The big-ticket items are Mole (transport plus park fees) and any tour sold to you in Accra. Almost everything can be done independently for a third of the tour price.</li>
+          <li>A dorm bed, tro-tros, street food and one sight a day: roughly <strong>GH₵ 300–450 a day</strong>.</li>
+          <li>A private room, Bolt everywhere, restaurants and guided tours: roughly <strong>GH₵ 800–1,400 a day</strong>.</li>
+          <li>A plate of street food is GH₵ 25–60. A main course at a restaurant in Osu is GH₵ 90–200. A large beer is GH₵ 25–45.</li>
+          <li>National monuments and parks charge foreigners more, usually three to four times the Ghanaian price. The prices are posted at the gate and it isn't a scam.</li>
+          <li>The most expensive things are Mole (transport plus park fees) and tours sold in Accra. You can do most trips yourself for about a third of the tour price.</li>
         </ul>
       </article>
 
     </div>
 
-    <h3 style="font-size:var(--t-2);margin:3rem 0 .5rem;">Twelve words that change how people treat you</h3>
+    <h3 style="font-size:var(--t-2);margin:3rem 0 .5rem;">Twelve useful words and phrases</h3>
     <p class="lede">
-      Twi is understood almost everywhere. Ga is Accra's own language. Use it in Jamestown and
-      watch faces change. Ewe is the Volta Region.
+      Twi is understood almost everywhere. Ga is the local language of Accra, and people in
+      Jamestown love it when visitors try a few words. Ewe is spoken in the Volta Region.
     </p>
     <div class="phrases">
-      <div class="phrase" style="--c:var(--red)"><span class="lang">Twi</span><b>Ɛte sɛn?</b><span class="say">eh-teh SEN</span><span class="mean">How are you? Answer: <em>Bɔkɔɔ</em> (baw-KAW-aw), meaning cool, fine.</span></div>
-      <div class="phrase" style="--c:var(--red)"><span class="lang">Twi</span><b>Medaase</b><span class="say">meh-DAA-si</span><span class="mean">Thank you. Say it constantly.</span></div>
-      <div class="phrase" style="--c:var(--red)"><span class="lang">Twi</span><b>Mepa wo kyɛw</b><span class="say">meh-pa wo CHOW</span><span class="mean">Please / excuse me / sorry. Opens every door.</span></div>
-      <div class="phrase" style="--c:var(--red)"><span class="lang">Twi</span><b>Ɛyɛ sɛn?</b><span class="say">eh-yeh SEN</span><span class="mean">How much is it? The four most useful syllables in any market.</span></div>
-      <div class="phrase" style="--c:var(--red)"><span class="lang">Twi</span><b>Te so kakra</b><span class="say">teh so KA-kra</span><span class="mean">Bring it down a little. Delivered with a smile, it works.</span></div>
-      <div class="phrase" style="--c:var(--gold)"><span class="lang">Ga · Accra</span><b>Ojekoo</b><span class="say">oh-jeh-KOH</span><span class="mean">Good morning, in the language of the city you're standing in.</span></div>
-      <div class="phrase" style="--c:var(--gold)"><span class="lang">Ga · Accra</span><b>Oyiwaladɔŋŋ</b><span class="say">oh-yi-wah-la-DONG</span><span class="mean">Thank you. Worth the effort; almost no visitor tries it.</span></div>
-      <div class="phrase" style="--c:var(--teal)"><span class="lang">Ewe · Volta</span><b>Ŋdi</b><span class="say">n-DEE</span><span class="mean">Good morning. Pair with <em>Akpe</em> (ak-PEH), thank you.</span></div>
-      <div class="phrase" style="--c:var(--plum)"><span class="lang">Everywhere</span><b>Akwaaba</b><span class="say">ah-KWAA-ba</span><span class="mean">Welcome. You will be told this a hundred times. It is meant.</span></div>
-      <div class="phrase" style="--c:var(--plum)"><span class="lang">Pidgin</span><b>Chale</b><span class="say">CHA-lay</span><span class="mean">Mate, buddy, oh-come-on. Ghana's most versatile word.</span></div>
-      <div class="phrase" style="--c:var(--plum)"><span class="lang">Pidgin</span><b>I dey come</b><span class="say">ee day come</span><span class="mean">"I'm leaving but I'll be back." Confusing, and completely standard.</span></div>
-      <div class="phrase" style="--c:var(--clay)"><span class="lang">On the bus</span><b>Mate, bus stop!</b><span class="say">MAH-tay, bus stop</span><span class="mean">The only way to make a tro-tro let you out. Say it early.</span></div>
+      <div class="phrase" style="--c:var(--red)"><span class="lang">Twi</span><b>Ɛte sɛn?</b><span class="say">eh-teh SEN</span><span class="mean">How are you? You can answer <em>Bɔkɔɔ</em> (baw-KAW-aw), which means fine.</span></div>
+      <div class="phrase" style="--c:var(--red)"><span class="lang">Twi</span><b>Medaase</b><span class="say">meh-DAA-si</span><span class="mean">Thank you. You'll use this one a lot.</span></div>
+      <div class="phrase" style="--c:var(--red)"><span class="lang">Twi</span><b>Mepa wo kyɛw</b><span class="say">meh-pa wo CHOW</span><span class="mean">Please, excuse me or sorry. It's polite to start a request with it.</span></div>
+      <div class="phrase" style="--c:var(--red)"><span class="lang">Twi</span><b>Ɛyɛ sɛn?</b><span class="say">eh-yeh SEN</span><span class="mean">How much is it? Very useful in markets.</span></div>
+      <div class="phrase" style="--c:var(--red)"><span class="lang">Twi</span><b>Te so kakra</b><span class="say">teh so KA-kra</span><span class="mean">Reduce the price a little. Say it with a smile.</span></div>
+      <div class="phrase" style="--c:var(--gold)"><span class="lang">Ga · Accra</span><b>Ojekoo</b><span class="say">oh-jeh-KOH</span><span class="mean">Good morning in Ga, the local language of Accra.</span></div>
+      <div class="phrase" style="--c:var(--gold)"><span class="lang">Ga · Accra</span><b>Oyiwaladɔŋŋ</b><span class="say">oh-yi-wah-la-DONG</span><span class="mean">Thank you in Ga. It's a long word, but people appreciate it when visitors try.</span></div>
+      <div class="phrase" style="--c:var(--teal)"><span class="lang">Ewe · Volta</span><b>Ŋdi</b><span class="say">n-DEE</span><span class="mean">Good morning. <em>Akpe</em> (ak-PEH) means thank you.</span></div>
+      <div class="phrase" style="--c:var(--plum)"><span class="lang">Everywhere</span><b>Akwaaba</b><span class="say">ah-KWAA-ba</span><span class="mean">Welcome. You'll hear this a lot, and people mean it.</span></div>
+      <div class="phrase" style="--c:var(--plum)"><span class="lang">Pidgin</span><b>Chale</b><span class="say">CHA-lay</span><span class="mean">Friend or mate. People also say it when they're surprised or frustrated.</span></div>
+      <div class="phrase" style="--c:var(--plum)"><span class="lang">Pidgin</span><b>I dey come</b><span class="say">ee day come</span><span class="mean">It means 'I'm going, but I'll be back soon'. People say it as they leave, which can be confusing at first.</span></div>
+      <div class="phrase" style="--c:var(--clay)"><span class="lang">On the bus</span><b>Mate, bus stop!</b><span class="say">MAH-tay, bus stop</span><span class="mean">Shout this to get off a tro-tro. Say it a little before your stop.</span></div>
     </div></div>
     </details>
       </div>
@@ -943,8 +949,8 @@ table.cal tr.is-now .mon{font-weight:600}
   <section class="sec" id="tellus">
     <div class="wrap">
       <h2>Found somewhere good?</h2>
-      <p class="lede">Half of what is on this page came from guests. Tell us about a place and
-      we will go and look at it ourselves before it goes in.</p>
+      <p class="lede">Tell us about a place you liked. We'll check it out before we add it to
+      the guide.</p>
 
       <div class="tell">
         <form id="suggestForm" novalidate>
@@ -953,7 +959,7 @@ table.cal tr.is-now .mon{font-weight:600}
               <label for="sName">What is it called?</label>
               <input id="sName" name="name" type="text" maxlength="90" autocomplete="off"
                      placeholder="Auntie Muni's waakye">
-              <p class="err" id="e-name" hidden>We need a name, even an approximate one.</p>
+              <p class="err" id="e-name" hidden>Please add a name, even if you're not sure of it.</p>
             </div>
             <div class="field">
               <label for="sWhere">Where is it? <span class="opt">optional</span></label>
@@ -961,10 +967,10 @@ table.cal tr.is-now .mon{font-weight:600}
                      placeholder="Labone, behind the police station">
             </div>
             <div class="field wide">
-              <label for="sWhy">Why should we send people? <span class="opt">optional</span></label>
+              <label for="sWhy">Why do you recommend it? <span class="opt">optional</span></label>
               <textarea id="sWhy" name="why" maxlength="700"
-                        placeholder="What it is, what you paid, what time you went, and anything we would get wrong if we turned up without being told."></textarea>
-              <p class="hint">Prices and opening hours help more than anything else.</p>
+                        placeholder="What it is, what you paid, when you went, and anything people should know before they go."></textarea>
+              <p class="hint">Prices and opening hours are the most helpful.</p>
             </div>
             <div class="field">
               <label for="sWho">Your name <span class="opt">optional</span></label>
@@ -975,8 +981,8 @@ table.cal tr.is-now .mon{font-weight:600}
           <div class="sendrow">
             <button class="btn btn--wa" type="button" id="sendWa">Send on WhatsApp</button>
             <button class="btn" type="button" id="sendMail">Send by email</button>
-            <p class="sendnote">Opens WhatsApp or your mail app with the message written out. Nothing
-            leaves this page until you press send there, and nothing is stored anywhere else.</p>
+            <p class="sendnote">This opens WhatsApp or your email app with the message ready. Nothing is
+            sent until you press send there, and we don't store it anywhere else.</p>
           </div>
         </form>
 
@@ -987,8 +993,8 @@ table.cal tr.is-now .mon{font-weight:600}
             <button class="btn btn--wa" type="button" id="rateWa">Send ratings on WhatsApp</button>
             <button class="btn" type="button" id="rateMail">Send by email</button>
             <button class="btn" type="button" id="rateClear">Clear my ratings</button>
-            <p class="sendnote">Your ratings are kept on this phone only. Sending them tells us what
-            is worth keeping on the list and what is not.</p>
+            <p class="sendnote">Your ratings are saved on this phone only. If you send them to us, they
+            help us decide what to keep in the guide.</p>
           </div>
         </div>
       </div>
@@ -998,24 +1004,23 @@ table.cal tr.is-now .mon{font-weight:600}
   <section class="sec" id="drivers" hidden>
     <div class="wrap">
       <h2>Drivers we trust</h2>
-      <p class="lede">Not a taxi rank. These are the drivers guests come back and thank us for,
-      and we have been sending people to most of them for years.</p>
+      <p class="lede">These are drivers our guests have had good experiences with, so we're
+      happy to recommend them.</p>
 
       <div class="dfilter" id="dFilter" role="group" aria-label="Where are you going?"></div>
       <div class="drivers" id="driversOut"></div>
 
       <div class="dnote">
-        <b>Before you get in, whoever is driving.</b>
+        <b>Before you get in any car</b>
         <ul>
-          <li>Agree the price out loud before the engine starts, and say whether it is one way or
-          includes the waiting. Nobody here minds being asked; being asked afterwards is the part
-          that goes wrong.</li>
-          <li>Long trips are cheaper by the day than by the hour. Say what you want to see and let
-          the driver tell you what fits.</li>
-          <li>Fuel is normally in the price. Park fees, tolls and the driver's room on an
-          overnight trip usually are not. Ask.</li>
-          <li>If anything goes wrong, ring reception before you ring anybody else. These are our
-          people and we would rather hear it from you than from them.</li>
+          <li>Agree the price before you set off, and check whether it's one way or includes
+          waiting time. Drivers are used to being asked.</li>
+          <li>For long trips, a day rate is cheaper than paying by the hour. Tell the driver what
+          you want to see and they'll tell you what's possible in the time.</li>
+          <li>The price normally includes fuel. It usually doesn't include park fees, tolls or the
+          driver's room on an overnight trip, so ask.</li>
+          <li>If anything goes wrong, call reception first. We know these drivers and we want to
+          hear about any problem from you.</li>
         </ul>
       </div>
     </div>
@@ -1024,9 +1029,8 @@ table.cal tr.is-now .mon{font-weight:600}
   <section class="sec" id="trip">
     <div class="wrap">
       <h2>My trip</h2>
-      <p class="lede">Saved on this phone. Copy the link to send it to whoever you met at
-      breakfast, or print it and carry paper, which is the smarter move once you are north of
-      Kumasi.</p>
+      <p class="lede">Your trip is saved on this phone. You can copy the link to share it with a
+      friend, or print it to take with you. A printed copy is handy when your battery is low.</p>
       <div class="trip-grid">
         <div><ul class="trip-list" id="tripList"></ul></div>
         <div class="tally">
@@ -1044,9 +1048,9 @@ table.cal tr.is-now .mon{font-weight:600}
             <span class="readout">GHS &rarr; <b id="tUsd">$0</b></span>
           </div>
           <p class="readout" style="margin-top:.8rem;font-size:.84rem;color:var(--ink-3)">
-            <b style="color:var(--ink-2)">Transport and entry fees only.</b> Beds and food are not
-            counted, and neither is anything you buy. Ask at reception for today's rate, because
-            it moves.</p>
+            <b style="color:var(--ink-2)">Transport and entry fees only.</b> This doesn't include
+            beds, food or shopping. The exchange rate changes often, so ask reception for
+            today's rate.</p>
           <div class="place-actions" style="margin-top:1rem">
             <button class="mini" type="button" id="copyBtn">Copy link</button>
             <button class="mini" type="button" id="printBtn">Print</button>
@@ -1079,19 +1083,19 @@ table.cal tr.is-now .mon{font-weight:600}
         Ghana
       </p>
       <p style="margin-top:1rem">
-        Taxi drivers may not know Cotton Avenue. They all know
-        <strong style="color:#B58F45">ATTC</strong>, the Accra Technical Training Centre, which is a
-        five minute walk away. Say ATTC, then show them this page.
+        Taxi drivers may not know Cotton Avenue, but they all know
+        <strong style="color:#B58F45">ATTC</strong> (Accra Technical Training Centre), which is a
+        five-minute walk from us. Say ATTC, then show them this page.
       </p>
       <a class="btn" href="https://hostelaccra.com/" target="_blank" rel="noopener">Book a bed</a>
     </div>
     <div>
       <h4>Ask us</h4>
       <ul>
-        <li>Reception is staffed around the clock.</li>
-        <li>We arrange airport pickups, and we will tell you the fair price for any journey before you book it.</li>
-        <li>We know which guide at Wli is good and which bus company is running late this month. Ask before you book anything online.</li>
-        <li>Going somewhere on this list? Tell us. There is usually another guest heading the same way tomorrow.</li>
+        <li>Reception is open 24 hours a day.</li>
+        <li>We can arrange airport pickups, and we can tell you the fair price for any trip before you book.</li>
+        <li>We usually know which guides and bus companies are reliable at the moment, so ask us before you book anything online.</li>
+        <li>If you're going somewhere in this guide, tell us. There's often another guest going the same way.</li>
       </ul>
       <p style="margin-top:1rem">
         <a href="tel:+233543743505">+233 543 743 505</a><br>
@@ -1105,15 +1109,17 @@ table.cal tr.is-now .mon{font-weight:600}
         <li>Police: <strong style="color:#B58F45">191</strong></li>
         <li>Ambulance: <strong style="color:#B58F45">193</strong></li>
         <li>Fire: <strong style="color:#B58F45">192</strong></li>
-        <li>Tell reception too. We can get to you faster than most services can.</li>
+        <li>Tell reception too. We can often get to you faster.</li>
       </ul>
     </div>
   </div>
   <div class="wrap disclaimer">
-    Prices, opening hours and bus timetables in Ghana change without warning, and the numbers
-    here are what we could verify in August 2026. Treat them as a sense of scale rather than a
-    quotation. Anything critical, ask at reception the morning you go. Nothing on this page is
-    sponsored: no listing here was paid for, and we take nothing from anyone we send you to.
+    <b>This guide works offline.</b> Once it has loaded, you can use it without internet or
+    data. Only the links to Maps, WhatsApp and booking need a connection.<br><br>
+    Prices, opening hours and bus times in Ghana change often. The figures here were checked in
+    August 2026, so please use them as a rough guide. If something is important, ask reception on
+    the morning you go. Nothing in this guide is sponsored. Nobody paid to be listed, and we
+    don't take money from anyone we recommend.
   </div>
 </footer>
 
@@ -1130,14 +1136,14 @@ table.cal tr.is-now .mon{font-weight:600}
 
   /* --- Interests. c = the colour this interest wears in every strip. ------ */
   var TAGS = [
-    { k: "roots", n: "Roots & history",  c: "var(--c-roots)", note: "castles, Nkrumah, the return" },
-    { k: "city",  n: "City & street",    c: "var(--c-city)",  note: "markets, noise, football" },
+    { k: "roots", n: "Roots & history",  c: "var(--c-roots)", note: "castles, Nkrumah, heritage" },
+    { k: "city",  n: "City & street",    c: "var(--c-city)",  note: "markets, street life, football" },
     { k: "music", n: "Music & nights",   c: "var(--c-music)", note: "highlife, jazz, drums" },
     { k: "art",   n: "Art & design",     c: "var(--c-art)",   note: "galleries, murals, studios" },
     { k: "food",  n: "Food",             c: "var(--c-food)",  note: "waakye, banku, chop bars" },
     { k: "craft", n: "Craft & making",   c: "var(--c-craft)", note: "kente, adinkra, beads" },
-    { k: "beach", n: "Beaches & surf",   c: "var(--c-water)", note: "the whole south coast" },
-    { k: "chill", n: "Slow & quiet",     c: "var(--c-water)", note: "hammock territory" },
+    { k: "beach", n: "Beaches & surf",   c: "var(--c-water)", note: "beaches along the coast" },
+    { k: "chill", n: "Slow & quiet",     c: "var(--c-water)", note: "quiet places to rest" },
     { k: "wild",  n: "Wildlife",         c: "var(--c-green)", note: "elephants, monkeys, birds" },
     { k: "hike",  n: "Hiking & falls",   c: "var(--c-green)", note: "mountains, waterfalls" }
   ];
@@ -1160,529 +1166,529 @@ table.cal tr.is-now .mon{font-weight:600}
     /* ---------------------------- ACCRA ---------------------------- */
     { id:"circle", n:"Kwame Nkrumah Circle at night", a:"Circle", r:"accra", lat:5.5709, lon:-0.2074, t:["city","food"], d:0.15, cost:0, tr:0, star:2,
       when:"After 7pm",
-      why:"The junction at the end of our street turns into a night market: mountains of secondhand clothes, welders, preachers, phone repairers and the best cheap food in the neighbourhood. It is the single most Accra thing within walking distance.",
-      how:"Walk. Out of the gate, right onto Cotton Avenue, past ATTC and down to the interchange. Eleven minutes. Do it before you do anything else in this city.",
-      tip:"Odo Rice and the waakye sellers set up around the overhead. Eat standing. Carry small notes and leave the good phone in your locker." },
+      why:"The junction at the end of our street becomes a night market after dark. You'll find piles of second-hand clothes, welders, preachers, phone repairers and some of the best cheap food in the area. It's very Accra, and you can walk there.",
+      how:"Walk. Go out of the gate, turn right onto Cotton Avenue, pass ATTC and carry on down to the interchange. It takes about eleven minutes.",
+      tip:"Odo Rice and the waakye sellers set up around the overhead. Most people eat standing up. Bring small notes and leave your good phone in your locker." },
 
     { id:"nkrumah", n:"Kwame Nkrumah Memorial Park", a:"High Street", r:"accra", lat:5.5470, lon:-0.2073, t:["roots","city"], d:0.3, cost:100, tr:40, star:3,
       when:"Mornings, before the heat",
-      why:"Ghana's founding president is buried under a mausoleum shaped like an upturned sword, in the park where he declared independence in 1957. The museum underneath holds his desk, his books and the famous photographs. If you understand one thing about why the diaspora comes here, get it here first.",
-      how:"Tro-tro from Circle towards Accra Central / Tudu (GH₵ 4–6), then walk five minutes down to High Street. Or a Bolt straight there, about GH₵ 30–45.",
-      tip:"Foreigner entry is roughly GH₵ 100 and includes the museum. Combine it with Jamestown, ten minutes further west, in one morning." },
+      why:"Ghana's first president is buried here, under a mausoleum shaped like an upturned sword, in the park where he declared independence in 1957. The museum underneath has his desk, his books and the well-known photographs. It's a good first stop if you want to understand why so many people from the diaspora come to Ghana.",
+      how:"Take a tro-tro from Circle towards Accra Central / Tudu (GH₵ 4–6), then walk five minutes down to High Street. A Bolt straight there is about GH₵ 30–45.",
+      tip:"Entry for foreigners is roughly GH₵ 100 and includes the museum. Jamestown is ten minutes further west, so you can do both in one morning." },
 
     { id:"jamestown", n:"Jamestown & Bukom on foot", a:"Jamestown", r:"accra", lat:5.5312, lon:-0.2140, t:["roots","city","art"], d:0.5, cost:100, tr:40, star:3,
       when:"Saturday 2pm, or early any morning",
-      why:"The oldest quarter of Accra: colonial forts falling into the sea, a fishing beach where hundreds of painted canoes land the city's food, and Bukom, a few streets that have produced more world boxing champions than most countries. Lonely Planet's number one sight in Accra, and it deserves it.",
-      how:"Tro-tro from Circle to Accra Central, then a shared taxi to Jamestown, or Bolt for about GH₵ 35–50. Jamestown Walking Tours leave from the Community Theatre on High Street, Saturdays at 2pm, around GH₵ 100.",
-      tip:"Go with a local guide, not alone with a camera. It is a working neighbourhood, not an exhibit. The guides are from Bukom, so the doors that open for them will not open for you." },
+      why:"This is the oldest part of Accra. There are old colonial forts by the sea, a fishing beach where hundreds of painted canoes bring in the catch, and Bukom, a small neighbourhood that has produced a surprising number of world boxing champions. Lonely Planet ranks it the number one sight in Accra.",
+      how:"Take a tro-tro from Circle to Accra Central, then a shared taxi to Jamestown. A Bolt is about GH₵ 35–50. Jamestown Walking Tours leave from the Community Theatre on High Street on Saturdays at 2pm and cost around GH₵ 100.",
+      tip:"Please go with a local guide instead of wandering around alone with a camera. People live and work here. The guides are from Bukom, so they can take you into places you wouldn't get into alone." },
 
     { id:"lighthouse", n:"Jamestown Lighthouse", a:"Jamestown", r:"accra", lat:5.5305, lon:-0.2148, t:["city"], d:0.1, cost:20, tr:40, star:2,
       when:"Late afternoon",
-      why:"Climb the spiral stairs for the whole of Accra at once: the harbour, the tin roofs, the lagoon and the surf, with the fishing fleet directly below you.",
-      how:"Same trip as the Jamestown walk. The lighthouse is the landmark you'll be standing under. Around GH₵ 20 to climb.",
-      tip:"Go up an hour before sunset. The keeper will let you onto the gallery; a small tip is expected and fair." },
+      why:"Climb the spiral stairs and you can see all of Accra: the harbour, the tin roofs, the lagoon and the surf, with the fishing boats right below you.",
+      how:"It's the same trip as the Jamestown walk, and the lighthouse is easy to spot once you're there. It costs around GH₵ 20 to climb.",
+      tip:"Go up about an hour before sunset. The keeper will let you out onto the gallery, and a small tip is expected." },
 
     { id:"makola", n:"Makola Market", a:"Accra Central", r:"accra", lat:5.5470, lon:-0.2115, t:["food","craft","city"], d:0.3, cost:0, tr:20, star:3,
       when:"Weekday mornings",
-      why:"Accra's great market and the engine room of the city's economy, run almost entirely by women. Wax print by the yard, kente, glass beads, shea butter, smoked fish, chilli, and a wall of sound. This is where you learn to bargain.",
-      how:"Tro-tro from Circle to Accra Central / Tudu, GH₵ 4–6, then walk. Everyone will point you the right way.",
-      tip:"Take a small bag, no jewellery, and a hand on your pocket in the crush. Buy fabric by the half-piece, which is three yards. That is the standard cut, and the sellers will respect you for knowing it." },
+      why:"Accra's biggest market, run almost entirely by women. You can buy wax print by the yard, kente, glass beads, shea butter, smoked fish and chilli. It's loud and crowded, and it's a good place to practise bargaining.",
+      how:"Take a tro-tro from Circle to Accra Central / Tudu for GH₵ 4–6, then walk. Anyone will point you the right way.",
+      tip:"Bring a small bag, leave jewellery behind and keep a hand on your pocket in the crowd. Fabric is sold by the half-piece, which is three yards. Ask for it that way and the sellers will know you've done this before." },
 
     { id:"museum", n:"National Museum of Ghana", a:"Adabraka", r:"accra", lat:5.5620, lon:-0.2003, t:["roots","art"], d:0.2, cost:80, tr:25, star:2,
       when:"Open daily, 9am–4.30pm",
-      why:"Reopened in 2022 after seven years shut, and now a good hour of your time: Asante goldweights, Akan stools, ceremonial cloth, and the archaeology of the forest kingdoms.",
-      how:"Twenty minutes' walk from here down Barnes Road, or GH₵ 20–30 in a Bolt. One of the closest sights to your bed.",
-      tip:"Small, so don't build a day around it. Pair it with the Arts Centre and Black Star Square. They are all on the same stretch." },
+      why:"The museum reopened in 2022 after being closed for seven years. It's worth about an hour. You'll see Asante goldweights, Akan stools, ceremonial cloth and finds from the old forest kingdoms.",
+      how:"It's a twenty-minute walk from here down Barnes Road, or GH₵ 20–30 in a Bolt. It's one of the closest sights to the hostel.",
+      tip:"It's small, so don't plan a whole day around it. The Arts Centre and Black Star Square are on the same stretch, so you can see all three together." },
 
     { id:"blackstar", n:"Black Star Square & Independence Arch", a:"Osu / seafront", r:"accra", lat:5.5497, lon:-0.1917, t:["city","roots"], d:0.15, cost:0, tr:30, star:2,
       when:"Early morning or sunset",
-      why:"A vast concrete parade ground on the ocean, built for the independence celebrations, with the Black Star arch at one end and the Atlantic hammering the sea wall at the other. Empty and enormous on a normal day; a wall of people on 6 March.",
-      how:"Tro-tro towards Osu or La from Circle and get off at the stadium, GH₵ 5–8. Bolt is about GH₵ 30.",
-      tip:"Free, always open, and the best photograph in Accra half an hour before sunset. The Independence Day parade on 6 March is worth planning a trip around." },
+      why:"A huge concrete parade ground by the ocean, built for the independence celebrations. The Black Star arch is at one end and the sea wall is at the other. On a normal day it's empty. On 6 March it's packed.",
+      how:"Take a tro-tro from Circle towards Osu or La and get off at the stadium, GH₵ 5–8. A Bolt is about GH₵ 30.",
+      tip:"It's free and always open. The light is best about half an hour before sunset. If you're here on 6 March, the Independence Day parade is worth seeing." },
 
     { id:"artscentre", n:"Arts Centre for National Culture", a:"Accra Central", r:"accra", lat:5.5452, lon:-0.1990, t:["craft"], d:0.2, cost:0, tr:25, star:2,
       when:"Any afternoon",
-      why:"A warren of stalls and workshops selling carvings, drums, masks, beads, batik and paintings, with the makers sitting behind most of them. It is touristy. It is also where you will find a djembe worth carrying home.",
-      how:"Tro-tro to Accra Central then walk towards the sea, or Bolt for around GH₵ 30.",
-      tip:"You will be pulled into every stall. It is fine to say 'I'm just looking, chale' and keep walking. Expect to pay about half the first price, and never buy from the first stall." },
+      why:"Lots of stalls and workshops selling carvings, drums, masks, beads, batik and paintings. Many of the makers sit right behind their work. It's touristy, but it's a good place to buy a proper djembe.",
+      how:"Take a tro-tro to Accra Central and walk towards the sea, or take a Bolt for around GH₵ 30.",
+      tip:"Sellers will call you into every stall. You can say 'I'm just looking, chale' and keep walking. Expect to pay about half the first price, and look at a few stalls before you buy." },
 
     { id:"osu", n:"Osu & Oxford Street", a:"Osu", r:"accra", lat:5.5566, lon:-0.1820, t:["food","city","music"], d:0.3, cost:0, tr:60, star:3,
       when:"After 6pm",
-      why:"Accra's eating and drinking spine. Grilled tilapia, khebab smoke, kelewele carts, rooftop bars, second-hand bookshops and the city's best people-watching, all in about six blocks.",
-      how:"Tro-tro from Circle shouting 'Osu' (GH₵ 5–8), or a Bolt for GH₵ 25–40. Ten minutes when the road is clear, forty when it isn't.",
-      tip:"Eat on the street, drink in the bars. Kelewele appears on the corners after dark and costs almost nothing. Start there." },
+      why:"This is where Accra goes to eat and drink. Within about six blocks you'll find grilled tilapia, khebab, kelewele carts, rooftop bars and second-hand bookshops. It's also great for people-watching.",
+      how:"Take a tro-tro from Circle and say 'Osu' (GH₵ 5–8), or a Bolt for GH₵ 25–40. It's ten minutes when the road is clear and up to forty when it isn't.",
+      tip:"Eat on the street and drink in the bars. Kelewele sellers come out on the corners after dark and it's very cheap, so start with that." },
 
     { id:"republic", n:"Republic Bar & Grill", a:"Osu", r:"accra", lat:5.5563, lon:-0.1836, t:["music","food"], d:0.25, cost:150, tr:60, star:3,
       dTxt:"an evening", when:"Thursday to Saturday nights; karaoke Tuesdays 8pm",
-      why:"The bar everyone ends up in: locals, expats, travellers, musicians. Live highlife and Afrobeat spilling onto the street, and a cocktail called Kokroko made with akpeteshie, the local firewater. If you go out once in Accra, go here.",
-      how:"Tro-tro or Bolt to Osu, then walk. Ask for Republic. Every driver knows it.",
-      tip:"Drink the Kokroko once, respect it, and switch to Club beer. Standing outside on the street is part of the venue, not a lesser option.",
+      why:"Almost everyone ends up here at some point: locals, expats, travellers and musicians. There's live highlife and Afrobeat, the crowd spills onto the street, and the house cocktail is the Kokroko, made with akpeteshie, the local spirit. If you only go out once in Accra, we'd suggest here.",
+      how:"Take a tro-tro or Bolt to Osu, then walk. Ask for Republic. Every driver knows it.",
+      tip:"Try the Kokroko once, but go easy, it's strong. After that most people switch to Club beer. Lots of people stand outside on the street, and that's part of the fun.",
       week:[{ d:"Tue", w:"Karaoke" }, { d:"Thu", w:"Live band" }, { d:"Fri", w:"Live band" }, { d:"Sat", w:"Live band" }] },
 
     { id:"kona", n:"Kona Grill & Lounge", a:"Oxford Street at Dr Esther Ocloo, Osu", r:"accra", lat:5.5580, lon:-0.1818, t:["music","food"], d:0.25, dTxt:"an evening", cost:150, tr:60, star:2,
       when:"Tue to Sun from 5pm. Closed Mondays",
-      why:"Open-air grill and lounge at the top of Oxford Street, in the middle of everything Osu does after dark. Charcoal smoke, cocktails, a crowd that is half Accra and half everyone passing through, and a bar that keeps going until five in the morning at the weekend while the rest of the street is shutting up.",
-      how:"Tro-tro from Circle shouting Osu, GH₵ 5–8, or a Bolt for GH₵ 25–40. On Oxford Street itself, so walk the strip and eat your way along it first.",
-      tip:"Friday and Saturday it runs to 5am, which makes it the place you end up rather than the place you start. The last Thursday of the month is reggae, dancehall and soca from about seven. Closed Mondays, so do not turn up on one.",
+      why:"An open-air grill and lounge at the top of Oxford Street, right in the middle of Osu's nightlife. There's charcoal-grilled food, cocktails and a mixed crowd of locals and visitors. At weekends the bar stays open until five in the morning, long after most of the street has closed.",
+      how:"Take a tro-tro from Circle and say Osu, GH₵ 5–8, or a Bolt for GH₵ 25–40. It's on Oxford Street itself, so you can walk the strip and eat on the way.",
+      tip:"On Fridays and Saturdays it's open until 5am, so most people come here late, after other places. The last Thursday of the month is reggae, dancehall and soca from about seven. It's closed on Mondays.",
       week:[{ d:"Tue", w:"Open, quiet" }, { d:"Fri", w:"Live music til 5am" }, { d:"Sat", w:"Live music til 5am" }, { d:"Sun", w:"Late, til 5am" }] },
 
     { id:"zengarden", n:"Zen Garden", a:"Orphan Crescent, Labone", r:"accra", lat:5.5690, lon:-0.1720, t:["music","food"], d:0.25, cost:150, tr:70, star:2,
-      dTxt:"an evening", when:"Evenings, and the night decides what you get",
-      why:"A walled garden strung with lights, trees overhead, long tables and a stage at one end. Live bands most nights and a programme that changes with the day rather than one house sound all week. The right answer when you want an evening out that is not a nightclub, and the rare Accra venue where you can hold a conversation and still hear a band.",
-      how:"Bolt to Labone, GH₵ 30–45, about fifteen minutes when the road is clear. Ask for Zen Garden on Orphan Crescent and any driver will know it.",
-      tip:"Nothing starts before nine. Eat there rather than beforehand, and get in early enough to sit in the garden while it is still quiet. Nights do move around, so ask us or check their page before you commit an evening to it.",
+      dTxt:"an evening", when:"Evenings. The programme changes by day",
+      why:"A walled garden with lights in the trees, long tables and a stage at one end. There are live bands most nights, and the programme changes from day to day. It's a good choice if you want a night out that isn't a nightclub, and you can still talk while the band plays.",
+      how:"Take a Bolt to Labone, GH₵ 30–45. It's about fifteen minutes when the road is clear. Ask for Zen Garden on Orphan Crescent. Drivers know it.",
+      tip:"Nothing starts before nine. You can eat there, and it's nice to arrive early and sit in the garden while it's quiet. The nights do change, so ask us or check their page before you go.",
       week:[{ d:"Fri", w:"Karaoke" }, { d:"Sat", w:"Guest DJ" }, { d:"Sun", w:"Poetry night" }] },
 
     { id:"bloom", n:"Bloom Bar", a:"Osu", r:"accra", lat:5.5588, lon:-0.1795, t:["music"], d:0.25, cost:150, tr:60, star:2,
       dTxt:"an evening", when:"Friday and Saturday, late",
-      why:"A garden courtyard strung with lights where Accra's young creative crowd goes: live bands early, DJs playing Afrobeats and amapiano until it gets silly.",
-      how:"Same trip as Osu. Bolt back afterwards. Do not walk home at 3am; it is 20 minutes of unlit road.",
-      tip:"Nothing starts before 10pm. Anyone who tells you otherwise has never been.",
+      why:"A garden courtyard with lights overhead, popular with Accra's young creative crowd. There are live bands early in the night, then DJs playing Afrobeats and amapiano until late.",
+      how:"It's the same trip as Osu. Take a Bolt home afterwards. Please don't walk back at 3am. It's twenty minutes along an unlit road.",
+      tip:"Nothing really starts before 10pm, so there's no need to arrive early.",
       week:[{ d:"Fri", w:"Bands, then DJs" }, { d:"Sat", w:"Bands, then DJs" }] },
 
     { id:"jazz233", n:"+233 Jazz Bar & Grill", a:"North Ridge", r:"accra", lat:5.5760, lon:-0.1968, t:["music"], d:0.25, cost:120, tr:40, star:2,
       dTxt:"an evening", when:"Most nights from about 8pm",
-      why:"Named after the country's dialling code and the closest thing Accra has to an institution for live music: jazz, highlife and Afro-fusion under an open-sided roof, with a serious house band.",
-      how:"The closest good night out to this hostel. A ten-minute Bolt at GH₵ 20–30, or a twenty-five minute walk across Ridge.",
-      tip:"Sunday sessions are the local secret. Small cover charge, and worth being early enough to get a table near the stage.",
+      why:"Named after Ghana's dialling code, this is Accra's best-known live music venue. You'll hear jazz, highlife and Afro-fusion under an open-sided roof, and the house band is very good.",
+      how:"This is the closest good night out to the hostel. It's a ten-minute Bolt for GH₵ 20–30, or a twenty-five minute walk across Ridge.",
+      tip:"The Sunday sessions are popular with locals. There's a small cover charge. Come early if you want a table near the stage.",
       week:[{ d:"Sun", w:"The session" }, { d:"Thu", w:"Live jazz" }, { d:"Fri", w:"Live jazz" }, { d:"Sat", w:"Live jazz" }] },
 
     { id:"labadi", n:"Labadi Beach", a:"La", r:"accra", lat:5.5600, lon:-0.1520, t:["beach","music"], d:0.4, cost:50, tr:70, star:2,
       when:"Sunday afternoon",
-      why:"Accra's own beach, and on Sundays a full-blown event: live highlife bands, horses on the sand, acrobats, reggae, grilled everything, and half the city out in its good clothes. Not a quiet swim. A party you can walk into.",
-      how:"Tro-tro from Circle towards La / Teshie (GH₵ 6–10) and ask for La Pleasure Beach, or Bolt for about GH₵ 40–60. Entry is around GH₵ 30–50.",
+      why:"Accra's main beach. On Sundays it turns into a big party, with live highlife bands, horses on the sand, acrobats, reggae and grilled food, and half the city dressed up. Don't expect a quiet swim.",
+      how:"Take a tro-tro from Circle towards La / Teshie (GH₵ 6–10) and ask for La Pleasure Beach, or a Bolt for about GH₵ 40–60. Entry is around GH₵ 30–50.",
       week:[{ d:"Sun", w:"Live band and horses" }],
-      tip:"The undertow here is serious, so stay where other people are swimming. Take almost nothing with you; leave the passport and the good camera in your locker." },
+      tip:"The undertow is strong, so swim where other people are swimming. Bring as little as possible, and leave your passport and good camera in your locker." },
 
     { id:"dubois", n:"W.E.B. Du Bois Memorial Centre", a:"Cantonments", r:"accra", lat:5.5670, lon:-0.1772, t:["roots"], d:0.2, cost:50, tr:60, star:2,
       when:"Mon–Fri 9am–4pm, Sat 10am–3pm",
-      why:"The house where the father of Pan-Africanism spent his last years, became a Ghanaian citizen, and is buried in the garden with his wife. His library, his study, and a quiet that the rest of Accra doesn't offer.",
-      how:"Bolt to Cantonments, about GH₵ 40. Or tro-tro towards Labadi and walk in from the main road.",
-      tip:"Twenty minutes if you rush it, two hours if you talk to the staff, and you should. Pair with Osu, which is close." },
+      why:"W.E.B. Du Bois, often called the father of Pan-Africanism, spent his last years in this house. He became a Ghanaian citizen and is buried in the garden with his wife. You can see his library and study, and it's one of the quietest places in Accra.",
+      how:"Take a Bolt to Cantonments, about GH₵ 40. You can also take a tro-tro towards Labadi and walk in from the main road.",
+      tip:"You can see it in twenty minutes, but it's worth staying longer and talking to the staff. Osu is close by, so the two go well together." },
 
     { id:"g1957", n:"Gallery 1957", a:"Ridge / Kempinski", r:"accra", lat:5.5540, lon:-0.1960, t:["art"], d:0.15, cost:0, tr:40, star:2,
       when:"Daytime, closed Sundays",
-      why:"The gallery that put contemporary Ghanaian art on the international map. Amoako Boafo, Serge Attukwei Clottey and Ibrahim Mahama have all shown here. Free, air-conditioned and very good.",
-      how:"Bolt for about GH₵ 25–35. Spaces are in the Kempinski hotel and the Galleria Mall.",
-      tip:"Free entry, no pressure to buy, and the staff will talk you through the work if you ask. The single best half hour of art in the country." },
+      why:"This gallery helped bring contemporary Ghanaian art to international attention. Amoako Boafo, Serge Attukwei Clottey and Ibrahim Mahama have all shown here. It's free, air-conditioned and very good.",
+      how:"A Bolt is about GH₵ 25–35. The gallery has spaces in the Kempinski hotel and the Galleria Mall.",
+      tip:"Entry is free and nobody will push you to buy. The staff are happy to explain the work if you ask. Half an hour is enough." },
 
     { id:"nubuke", n:"Nubuke Foundation", a:"East Legon", r:"accra", lat:5.6357, lon:-0.1560, t:["art"], d:0.2, cost:0, tr:80, star:2,
       when:"Poetry on the last Sunday of the month",
-      why:"An artist-run foundation in a beautiful concrete building: exhibitions, printmaking, a library, theatre and an open poetry night that draws Accra's writers.",
-      how:"Tro-tro from Circle to Madina or Legon (GH₵ 8–12), then a shared taxi. Bolt is about GH₵ 50–70.",
-      tip:"Check what's on before you make the trip out. East Legon is a long way to go for a closed door." },
+      why:"An artist-run foundation in a striking concrete building. It has exhibitions, printmaking, a library, theatre and an open poetry night that brings in a lot of Accra's writers.",
+      how:"Take a tro-tro from Circle to Madina or Legon (GH₵ 8–12), then a shared taxi. A Bolt is about GH₵ 50–70.",
+      tip:"Check what's on before you go. East Legon is a long trip if it turns out to be closed." },
 
     { id:"artistsalliance", n:"Artists Alliance Gallery", a:"La", r:"accra", lat:5.5570, lon:-0.1350, t:["art","craft"], d:0.2, cost:0, tr:80, star:1,
       when:"Daytime",
-      why:"Three floors of Ablade Glover's gallery on the beach road, from tourist carvings on the ground floor up to serious canvases at the top. The building alone is worth the trip.",
-      how:"Tro-tro towards Teshie–Nungua and ask for Omanye House, or Bolt for around GH₵ 50.",
-      tip:"Start at the top floor and work down. Prices drop as you descend, and so does the quality, which tells you something." },
+      why:"Ablade Glover's gallery, on three floors along the beach road. The ground floor has carvings for tourists and the top floor has serious paintings. The building is worth seeing too.",
+      how:"Take a tro-tro towards Teshie–Nungua and ask for Omanye House, or a Bolt for around GH₵ 50.",
+      tip:"Start on the top floor and work your way down. The best work is at the top, and prices get lower on each floor." },
 
     { id:"legonbg", n:"Legon Botanical Gardens", a:"Legon", r:"accra", lat:5.6510, lon:-0.1935, t:["wild","chill"], d:0.3, cost:60, tr:60, star:1,
       when:"Weekday mornings",
-      why:"Fifty hectares of forest inside the city with a canopy walkway, a zipline, kayaks and a lot of shade. The cheapest way to hear birds instead of horns.",
-      how:"Tro-tro from Circle to Legon (GH₵ 8–12), then a short taxi. About GH₵ 50 in a Bolt.",
-      tip:"Weekends fill with school groups and families. Go on a Tuesday if you want it to yourself." },
+      why:"Fifty hectares of forest inside the city, with a canopy walkway, a zipline, kayaks and plenty of shade. It's an easy, cheap break from the traffic and noise.",
+      how:"Take a tro-tro from Circle to Legon (GH₵ 8–12), then a short taxi. A Bolt is about GH₵ 50.",
+      tip:"Weekends get busy with school groups and families. Go on a weekday if you want it quiet." },
 
     { id:"stadium", n:"Hearts of Oak at the Sports Stadium", a:"Osu", r:"accra", lat:5.5548, lon:-0.1918, t:["city"], d:0.3, cost:40, tr:40, star:2,
       when:"Match weekends, league season",
-      why:"Accra Hearts of Oak in their rainbow colours, a stand full of drums and horns, and if you catch Hearts against Asante Kotoko you have walked into the biggest rivalry in West African football.",
-      how:"Tro-tro towards Osu and get off at the stadium, GH₵ 5–8. Tickets from the gate on the day, usually GH₵ 30–60.",
-      tip:"Buy the cheap standing ticket rather than the seats. That is where the singing is. Ask reception whether there's a fixture; the calendar shifts constantly." },
+      why:"Watch Accra Hearts of Oak play in their rainbow colours, with drums and horns going in the stands. If Hearts are playing Asante Kotoko, that's the biggest rivalry in West African football and well worth catching.",
+      how:"Take a tro-tro towards Osu and get off at the stadium, GH₵ 5–8. You can buy tickets at the gate on the day, usually for GH₵ 30–60.",
+      tip:"The cheap standing tickets are more fun than the seats, because that's where the singing is. Fixtures change a lot, so ask reception if there's a match on." },
 
     { id:"kaneshie", n:"Kaneshie Market", a:"Kaneshie", r:"accra", lat:5.5623, lon:-0.2378, t:["food","city"], d:0.2, cost:0, tr:15, star:1,
       when:"Mornings",
-      why:"A three-storey covered market that most visitors never see: the food floor shows you what Ghanaians eat at home, and nobody is trying to sell you a souvenir.",
-      how:"Tro-tro from Circle to Kaneshie, GH₵ 4–6, ten minutes. This is also the station for anywhere west: Winneba, Cape Coast, Takoradi.",
-      tip:"Go upstairs. Ground floor is the noise; the first floor is the smoked fish, the snails, the palm nut and the reason to come." },
+      why:"A three-storey covered market that most visitors miss. The food floor shows you what people here cook at home, and nobody is selling souvenirs.",
+      how:"Take a tro-tro from Circle to Kaneshie, GH₵ 4–6, about ten minutes. This is also the station for buses going west to Winneba, Cape Coast and Takoradi.",
+      tip:"Make sure you go upstairs. The first floor has the smoked fish, snails and palm nut, and it's the most interesting part." },
 
     { id:"chalewote", n:"Chale Wote Street Art Festival", a:"Jamestown", r:"accra", lat:5.5315, lon:-0.2130, t:["art","music","city"], d:1, cost:0, tr:40, star:3,
       when:"Late August, one weekend",
-      why:"Africa's biggest street art festival takes over Jamestown's High Street for a weekend: murals going up live, performance art, sound systems, skaters, fashion, and about thirty thousand people. If your dates land anywhere near it, change your plans to be here.",
-      how:"Getting there is easy; getting back is not. Take a tro-tro or Bolt in early and expect to walk out to Accra Central to find a ride home.",
-      tip:"Free. Take cash, a hat, and nothing you would mind losing. Reception can tell you the exact weekend, because it moves each year." },
+      why:"Africa's biggest street art festival takes over Jamestown's High Street for one weekend. There are murals being painted live, performance art, sound systems, skaters, fashion and around thirty thousand people. If you're in Ghana around then, try to be in Accra for it.",
+      how:"Getting there is easy but getting home is harder. Take a tro-tro or Bolt in early, and expect to walk out to Accra Central afterwards to find a ride.",
+      tip:"It's free. Bring cash and a hat, and leave valuables behind. The weekend changes every year, so ask reception for the dates." },
 
     { id:"coffins", n:"The fantasy coffin workshops", a:"Teshie", r:"accra", lat:5.5830, lon:-0.1040, t:["craft","art"], d:0.3, cost:50, tr:80, star:3,
-      when:"Weekday working hours, when the saws are running",
-      why:"The Ga bury their dead in a coffin shaped like the life they led: a fish for a fisherman, a cocoa pod for a farmer, a Nokia, a lion, a beer bottle, an aeroplane. It started at the Kane Kwei Carpentry Workshop in Teshie in the 1950s, when a carpenter's cocoa-pod palanquin became its owner's coffin instead, and the idea has since travelled to museums in Paris and New York. The workshops themselves are still sheds on the main road, still building for real funerals.",
-      how:"Tro-tro from Circle towards Teshie or Nungua, GH₵ 8–12, then ask anyone for the coffin makers. Everybody knows them. A Bolt is GH₵ 70–100.",
-      tip:"These are workshops, not a gallery. Weekdays, ask before photographing, and expect to pay a small amount for a proper look round and a conversation with whoever is carving. Miniatures are made for visitors and fit in a rucksack." },
+      when:"Weekdays, during working hours",
+      why:"The Ga people bury their dead in coffins shaped to match the person's life: a fish for a fisherman, a cocoa pod for a farmer, or a phone, a lion, a beer bottle or an aeroplane. It began at the Kane Kwei Carpentry Workshop in Teshie in the 1950s, when a carpenter's cocoa-pod palanquin ended up being used as its owner's coffin. Some of these coffins are now in museums in Paris and New York. The workshops are simple sheds on the main road, and they still build for real funerals.",
+      how:"Take a tro-tro from Circle towards Teshie or Nungua, GH₵ 8–12, then ask anyone for the coffin makers. Everybody knows them. A Bolt is GH₵ 70–100.",
+      tip:"Remember these are working workshops. Go on a weekday, ask before you take photos, and expect to pay a little to look around and talk to the carver. They also make miniatures for visitors that fit in a rucksack." },
 
     { id:"osucastle", n:"Osu Castle (Christiansborg)", a:"Osu", r:"accra", lat:5.5460, lon:-0.1830, t:["roots"], d:0.2, cost:100, tr:50, star:1,
       when:"Weekdays, booking ahead",
-      why:"A Danish slave fort that became the seat of government for three centuries and is now a museum. Less visited and less polished than Cape Coast, and better for it.",
-      how:"Bolt to Osu, about GH₵ 30. Access can need arranging ahead, so ask reception to check before you set off.",
-      tip:"Opening arrangements change with the political weather. Always confirm the same morning." },
+      why:"A Danish slave fort that later served as the seat of government for about three centuries. It's now a museum. It gets fewer visitors than Cape Coast and feels less polished, which some people prefer.",
+      how:"Take a Bolt to Osu, about GH₵ 30. Visits sometimes have to be arranged in advance, so ask reception to check before you go.",
+      tip:"Opening arrangements change often. Confirm on the morning you plan to visit." },
 
     /* ------------------------ OUT OF THE CITY ---------------------- */
     { id:"aburi", n:"Aburi Botanical Gardens", a:"Akuapem hills", r:"east", lat:5.8500, lon:-0.1780, t:["chill","wild","craft"], d:0.6, cost:40, tr:70, star:2,
       when:"Any morning",
-      why:"Colonial-era gardens 400 metres up in the hills, where the air is ten degrees cooler and the drive up the Aburi road is half the pleasure. Vast silk-cotton trees, a strawberry-coloured avenue of royal palms, and the wood carvers' road just outside the gate.",
-      how:"Tro-tro from 37 Station towards Aburi, GH₵ 12–18, about an hour and a bit. Ask reception for the tro-tro from Circle to 37 first. That one is GH₵ 4.",
-      tip:"Buy your carvings on the road outside the gardens, not in Accra: same work, a third of the price, and you can watch it being made." },
+      why:"Colonial-era gardens 400 metres up in the hills, where it's about ten degrees cooler than Accra. The drive up is lovely. Inside there are huge silk-cotton trees and an avenue of royal palms, and the wood carvers' road is just outside the gate.",
+      how:"Take a tro-tro from 37 Station towards Aburi, GH₵ 12–18. It takes a bit over an hour. To get to 37 first, take a tro-tro from Circle for GH₵ 4. Reception can show you where.",
+      tip:"If you want carvings, buy them on the road outside the gardens. It's the same work you'd find in Accra at about a third of the price, and you can watch it being made." },
 
     { id:"chenku", n:"Chenku Waterfall", a:"Dodowa, Greater Accra", r:"east", lat:5.8870, lon:0.0950, t:["chill","hike"], d:0.5, cost:60, tr:60, star:2,
       when:"After the rains, roughly June to October",
-      why:"The only waterfall in Greater Accra, which makes it the closest falling water to your bed by a long way. You walk in through a narrow rock gorge that opens out at the pool, and on a weekday there is a fair chance nobody else is there. Above the main fall is the Chenku Cascade, reached by a proper little hike through the forest.",
-      how:"Tro-tro from 37 Station or Madina towards Dodowa, GH₵ 12–20, about an hour. From Dodowa take a taxi to Falls Street, roughly GH₵ 10. A Bolt the whole way is GH₵ 150–200.",
-      tip:"Entry is about GH₵ 20 for non-Ghanaians. The cascade hike is a separate fee from around GH₵ 40, takes 30 to 45 minutes, goes early in the morning and in groups, so ring a day or two ahead rather than turning up hoping. It runs thin in the dry season; between January and April there may be very little water.",
+      why:"This is the only waterfall in Greater Accra, so it's the closest one to the hostel by far. You walk in through a narrow rock gorge that opens out at the pool. On weekdays you may have it to yourself. Above the main fall is the Chenku Cascade, which you reach by a short hike through the forest.",
+      how:"Take a tro-tro from 37 Station or Madina towards Dodowa, GH₵ 12–20, about an hour. From Dodowa take a taxi to Falls Street for roughly GH₵ 10. A Bolt all the way is GH₵ 150–200.",
+      tip:"Entry is about GH₵ 20 for non-Ghanaians. The cascade hike costs extra, from around GH₵ 40, and takes 30 to 45 minutes. It goes early in the morning and in groups, so call a day or two ahead. There's very little water in the dry season, especially between January and April.",
       dTxt:"half a day" },
 
     { id:"shai", n:"Shai Hills Resource Reserve", a:"Doryumu", r:"east", lat:5.9080, lon:0.0530, t:["wild","hike"], d:0.7, cost:120, tr:110, star:2,
       when:"Early morning",
-      why:"The nearest thing to a safari you can do before lunch: zebra, kob antelope, baboons that will absolutely go through your bag, bat caves, and a rock ridge you can climb for a view over the plain.",
-      how:"Tro-tro from Tudu or Tema Station towards Somanya or Akosombo and ask to be dropped at Shai Hills gate, GH₵ 15–25, about ninety minutes. You'll need to hire a guide and vehicle at the gate.",
-      tip:"Go on the first tro-tro of the day. Animals disappear at midday, and so does your patience for the baboons." },
+      why:"The closest thing to a safari near Accra, and you can be back by lunch. You'll see zebra, kob antelope and baboons, plus bat caves and a rocky ridge you can climb for a view over the plain. Watch your bag around the baboons.",
+      how:"Take a tro-tro from Tudu or Tema Station towards Somanya or Akosombo and ask to get down at the Shai Hills gate. It's GH₵ 15–25 and takes about ninety minutes. You'll need to hire a guide and a vehicle at the gate.",
+      tip:"Take the first tro-tro of the day. The animals hide from the heat by midday." },
 
     { id:"boti", n:"Boti Falls & Umbrella Rock", a:"Huhunya, Eastern", r:"east", lat:6.2050, lon:-0.0800, t:["hike","wild"], d:1, cost:60, tr:140, star:2,
       when:"June–October, when there's water",
-      why:"Twin waterfalls that meet in the wet season and are said to be male and female, reached by 250 steps down through forest. Half an hour's walk away is Umbrella Rock, a mushroom of stone you can stand on top of, and a three-headed palm tree.",
-      how:"Tro-tro from Tudu to Koforidua (GH₵ 25–35, two hours), then a shared taxi to Boti. Long enough that it is a full day out.",
-      tip:"Almost dry from January to April. Take the guide at the gate for Umbrella Rock. The path is not obvious, and the view from the top is the reason you came." },
+      why:"Twin waterfalls that join together in the wet season. Locals call them male and female. You reach them by 250 steps down through the forest. Half an hour's walk away is Umbrella Rock, a mushroom-shaped rock you can stand on, and a palm tree with three heads.",
+      how:"Take a tro-tro from Tudu to Koforidua (GH₵ 25–35, two hours), then a shared taxi to Boti. Plan a full day for it.",
+      tip:"The falls are almost dry from January to April. Take a guide from the gate for Umbrella Rock, because the path is hard to follow. The view from the top is great." },
 
     { id:"cedibeads", n:"Cedi Bead Factory & Agomanya market", a:"Odumase Krobo", r:"east", lat:6.0980, lon:0.0250, t:["craft"], d:0.8, cost:50, tr:130, star:2,
       when:"Bead market Wednesdays and Saturdays",
-      why:"Krobo glass beads are made by crushing bottles to powder, layering them in clay moulds and firing them, a technique centuries old. At Cedi's you watch the whole process and make your own strand; at Agomanya you walk through a market that is nothing but beads.",
-      how:"Tro-tro from Tudu towards Somanya/Odumase, GH₵ 20–30, about two hours. Ask for Cedi Beads at Odumase.",
-      tip:"Do the workshop in the morning, the market after. Bring cash; there is no card machine within twenty kilometres of a bead." },
+      why:"Krobo glass beads are made by crushing bottles into powder, layering it in clay moulds and firing it. The method is centuries old. At Cedi's you can watch the whole process and make your own strand. Agomanya market nearby sells nothing but beads.",
+      how:"Take a tro-tro from Tudu towards Somanya/Odumase, GH₵ 20–30, about two hours. Ask for Cedi Beads at Odumase.",
+      tip:"Do the workshop in the morning and the market afterwards. Bring cash, because nobody there takes cards." },
 
     { id:"akosombo", n:"Akosombo Dam & Volta Lake", a:"Akosombo", r:"east", lat:6.2990, lon:0.0500, t:["chill","wild"], d:1, cost:100, tr:130, star:1,
       when:"Sunday, for the boat",
-      why:"The dam that made the world's largest man-made lake and powers most of the country. On Sundays a boat runs out to Dodi Island with a live band on board, which is either the best or the worst thing you will do in Ghana, depending on your tolerance for other people's fun.",
-      how:"Tro-tro from Tudu to Akosombo, GH₵ 25–35, around two hours.",
-      tip:"The dam itself needs permission to visit; the lake and the boat do not. Book the Sunday boat ahead in December." },
+      why:"The dam created the world's largest man-made lake and supplies most of Ghana's electricity. On Sundays a boat goes out to Dodi Island with a live band on board. It's loud and lively, so it depends whether that's your kind of thing.",
+      how:"Take a tro-tro from Tudu to Akosombo, GH₵ 25–35, around two hours.",
+      tip:"You need permission to visit the dam itself, but not for the lake or the boat. In December, book the Sunday boat in advance." },
 
     { id:"ada", n:"Ada Foah & the Volta estuary", a:"Ada", r:"east", lat:5.7830, lon:0.6330, t:["beach","chill","wild"], d:1.5, cost:150, tr:150, star:3,
       when:"Any weekend; October–March best",
-      why:"Where the Volta River finally meets the Atlantic: a sandbar of palm-thatched eco-lodges with river on one side and ocean on the other. Kayak the mangroves, get a canoe to a sand island, watch turtles nest between November and February, and sleep to the sound of both bodies of water.",
-      how:"Tro-tro from Tudu or Tema Station to Ada Foah, GH₵ 30–45, two to three hours. From Ada, a boat out to the lodges.",
-      tip:"An overnight, not a day trip. The sunset and the sunrise are the point. The Ada Easter regatta and the Asafotufiami festival in August both take over the town." },
+      why:"This is where the Volta River meets the Atlantic. The eco-lodges sit on a sandbar with the river on one side and the ocean on the other. You can kayak through the mangroves, take a canoe to a sand island, and see turtles nesting between November and February.",
+      how:"Take a tro-tro from Tudu or Tema Station to Ada Foah, GH₵ 30–45, two to three hours. From Ada you take a boat out to the lodges.",
+      tip:"Stay overnight if you can, because the sunset and sunrise are the best part. The town gets very busy for the Easter regatta and the Asafotufiami festival in August." },
 
     { id:"dzita", n:"Dzita & Meet Me There", a:"Dzita, Volta coast", r:"east", lat:5.8320, lon:0.7600, t:["beach","chill"], d:1.5, cost:120, tr:160, star:1,
       when:"Any time; quietest midweek",
-      why:"A not-for-profit lodge on an empty stretch of coast between two fishing villages, funding a local education and sanitation charity. Fishermen singing at dawn, no road noise, and one of the few places in Ghana where doing nothing comes easily.",
-      how:"Tro-tro from Tudu towards Sogakope or Anloga and ask for Dzita, GH₵ 35–50, about three hours.",
-      tip:"Join the morning net-pulling with the village if you are offered. It is hard work and the best hour of the trip." },
+      why:"A not-for-profit lodge on a quiet stretch of coast between two fishing villages. It funds a local education and sanitation charity. You'll hear fishermen singing at dawn and no road noise. It's a very easy place to do nothing for a few days.",
+      how:"Take a tro-tro from Tudu towards Sogakope or Anloga and ask for Dzita, GH₵ 35–50, about three hours.",
+      tip:"If the village invites you to help pull in the nets in the morning, say yes. It's hard work and great fun." },
 
     { id:"kwahu", n:"Kwahu at Easter", a:"Atibie / Odweanoma", r:"east", lat:6.6100, lon:-0.7300, t:["hike","music"], d:2, cost:400, tr:180, star:2,
       when:"Easter weekend only",
-      why:"Ghana's biggest domestic party. The whole country drives up to the Kwahu plateau for four days of street jams, and paragliders launch off Odweanoma Mountain with passengers strapped to them. You can fly tandem with no experience at all.",
-      how:"Tro-tro from Neoplan station at Circle towards Nkawkaw (GH₵ 45–70, three hours), then a taxi up the escarpment.",
-      tip:"Book a bed weeks ahead or plan to sleep badly. Tandem flights sell out on the first morning, so get to the launch site early." },
+      why:"Ghana's biggest party of the year. Half the country seems to drive up to the Kwahu plateau for four days of street parties, and paragliders take off from Odweanoma Mountain with passengers. You can fly tandem with no experience.",
+      how:"Take a tro-tro from Neoplan station at Circle towards Nkawkaw (GH₵ 45–70, three hours), then a taxi up the hill.",
+      tip:"Book a bed weeks ahead, because everything fills up. Tandem flights sell out on the first morning, so get to the launch site early." },
 
     /* --------------------------- CENTRAL --------------------------- */
     { id:"capecoast", n:"Cape Coast Castle", a:"Cape Coast", r:"central", lat:5.1040, lon:-1.2420, t:["roots"], d:0.5, cost:60, tr:220, star:3,
-      when:"Opens 9am, and 9am is when to be there",
-      why:"A white fort over a fishing beach, and beneath it the dungeons where thousands of people were held before being taken through the Door of No Return. The guided tour is unflinching and it is the reason many people come to Ghana at all. There is a church directly above the men's dungeon; the guide will make sure you understand what that means.",
-      how:"Coach from Kaneshie or Circle towards Cape Coast, GH₵ 60–100, three to four hours. Stay the night in Cape Coast. Do not try to do the castle, Elmina and Kakum from Accra in one day, whatever a tour operator tells you.",
-      tip:"Take the official guide, not a freelancer at the gate. Give yourself an hour afterwards to sit on the sea wall before you speak to anyone. Entry is roughly GH₵ 40–60 for non-Ghanaians." },
+      when:"Opens 9am. Try to be there when it opens",
+      why:"A white fort above a fishing beach. Underneath are the dungeons where thousands of enslaved people were held before being taken through the Door of No Return. The guided tour is honest and hard to hear, and for many visitors it's the main reason they come to Ghana. There's a church built directly above the men's dungeon, and the guide will explain it.",
+      how:"Take a coach from Kaneshie or Circle towards Cape Coast, GH₵ 60–100, three to four hours. Stay the night in Cape Coast. Trying to do the castle, Elmina and Kakum from Accra in one day is too much, even if a tour operator offers it.",
+      tip:"Use the official guide instead of the freelancers at the gate. Give yourself some quiet time afterwards. Many people sit on the sea wall for a while. Entry is roughly GH₵ 40–60 for non-Ghanaians." },
 
     { id:"elmina", n:"Elmina Castle & fishing harbour", a:"Elmina", r:"central", lat:5.0840, lon:-1.3490, t:["roots","city"], d:0.5, cost:60, tr:230, star:3,
-      when:"Morning, with the harbour at full tilt",
-      why:"St George's Castle is the oldest European building south of the Sahara, built by the Portuguese in 1482. Below it is a harbour packed so tight with painted canoes that you cannot see water, and the noise and colour of it right underneath that history is the most complicated feeling this country offers.",
-      how:"Shared taxi from Cape Coast, twenty minutes, GH₵ 8–15. Do both castles on consecutive mornings, not the same one.",
-      tip:"Climb the bridge over the harbour before the castle. Ask about the posuban shrines too: the wildly decorated Fante military shrines around town that almost no visitor sees." },
+      when:"Mornings, when the harbour is busiest",
+      why:"St George's Castle was built by the Portuguese in 1482 and is the oldest European building south of the Sahara. Right below it is a harbour so full of painted canoes that you can hardly see the water. It's strange and moving to see such a busy, colourful harbour right beside that history.",
+      how:"Take a shared taxi from Cape Coast. It's twenty minutes and GH₵ 8–15. We'd suggest doing the two castles on separate mornings.",
+      tip:"Walk up onto the bridge over the harbour before you go into the castle. Ask about the posuban shrines too. They're brightly decorated Fante military shrines around the town, and most visitors miss them." },
 
     { id:"kakum", n:"Kakum canopy walkway", a:"Kakum National Park", r:"central", lat:5.3500, lon:-1.3800, t:["wild","hike"], d:0.5, cost:95, tr:240, star:3,
-      when:"Gates from 6am, and the first slot is the only good one",
-      why:"Seven rope bridges strung between emergent trees, forty metres above a rainforest floor you cannot see. It is not a viewing platform, it is a walk, and it sways. Below is genuine primary forest with forest elephants, though you'll hear far more than you see.",
-      how:"Shared taxi or tro-tro from Cape Coast towards Abrafo, GH₵ 15–25, about forty minutes. Gate fee plus canopy walk runs to roughly GH₵ 95 for visitors.",
-      tip:"Be at the gate for opening. By ten it is coach parties and a queue on the bridges, and the wildlife has gone quiet. The night walk and the tree platform stay are both bookable and both underrated." },
+      when:"From 6am. The first slot is the best",
+      why:"Seven rope bridges hang between tall trees, forty metres above the forest floor. The bridges sway as you walk. Below is real primary rainforest. Forest elephants live there, though you're much more likely to hear wildlife than see it.",
+      how:"Take a shared taxi or tro-tro from Cape Coast towards Abrafo, GH₵ 15–25, about forty minutes. The gate fee plus the canopy walk comes to roughly GH₵ 95 for visitors.",
+      tip:"Try to be at the gate when it opens. By ten there are coach groups and queues on the bridges, and the wildlife has gone quiet. You can also book a night walk or a stay on the tree platform, and both are worth it." },
 
     { id:"assinmanso", n:"Assin Manso Ancestral Slave River", a:"Assin Manso", r:"central", lat:5.6900, lon:-1.1730, t:["roots"], d:0.3, cost:60, tr:200, star:2,
       when:"On the way to or from Cape Coast",
-      why:"The river where enslaved people were washed for the last time before the final march to the coast, and where two returned ancestors are now buried. Quieter and rawer than the castles. Many people find it harder.",
-      how:"It is directly on the Accra–Cape Coast road; any coach will drop you at Assin Manso. Combine it with the castle day.",
-      tip:"Go here before the castles if you can. Taking it in the order the journey happened makes the castles land differently." },
+      why:"This is the river where enslaved people were bathed for the last time before the march to the coast. Two ancestors whose remains were brought back are buried here. It's quieter than the castles, and many visitors find it even harder.",
+      how:"It's right on the Accra–Cape Coast road, and any coach will drop you at Assin Manso. You can fit it into the same trip as the castles.",
+      tip:"If you can, come here before the castles. That's the order the journey happened in, and it helps the castles make more sense." },
 
     { id:"anomabo", n:"Anomabo beach & Fort William", a:"Anomabo", r:"central", lat:5.1700, lon:-1.1180, t:["beach","roots","chill"], d:1, cost:40, tr:200, star:1,
       when:"Any time",
-      why:"A long empty beach with a fort at one end and a fishing village at the other, thirty minutes short of Cape Coast. The place to decompress after two days of dungeons.",
-      how:"Any Cape Coast coach passes through. Ask to be dropped at Anomabo junction.",
-      tip:"Anomabo was one of the busiest slave-trading ports on the whole coast. The village is full of that history if you ask. The beach hides all of it." },
+      why:"A long, quiet beach with a fort at one end and a fishing village at the other, thirty minutes before Cape Coast. It's a good place to rest after the castles.",
+      how:"Any Cape Coast coach passes through. Ask to get down at Anomabo junction.",
+      tip:"Anomabo was one of the busiest slave-trading ports on this coast. People in the village can tell you about that history if you ask." },
 
     { id:"winneba", n:"Winneba", a:"Winneba", r:"central", lat:5.3510, lon:-0.6250, t:["beach","craft"], d:0.6, cost:20, tr:100, star:1,
       when:"First Saturday in May for Aboakyer",
-      why:"A quiet university town with a wide beach, and once a year the Aboakyer festival: two asafo companies race into the bush to catch a live antelope with their bare hands, and the town goes properly wild.",
-      how:"Tro-tro from Kaneshie towards Winneba, GH₵ 20–30, ninety minutes.",
-      tip:"Outside festival week there is not a great deal to do, which is the appeal after a week of Accra." },
+      why:"A quiet university town with a wide beach. Once a year it hosts the Aboakyer festival, when two asafo companies race into the bush to catch a live antelope with their bare hands, and the whole town celebrates.",
+      how:"Take a tro-tro from Kaneshie towards Winneba, GH₵ 20–30, about ninety minutes.",
+      tip:"Outside festival week there isn't much to do, which can be nice after a busy week in Accra." },
 
     { id:"brenu", n:"Brenu Akyinim beach", a:"near Elmina", r:"central", lat:5.0700, lon:-1.4400, t:["beach","chill"], d:0.5, cost:30, tr:240, star:1,
       when:"Weekdays",
-      why:"The nicest swimmable beach on the central coast: a wide clean bay with actual soft sand, twenty minutes past Elmina and almost empty midweek.",
-      how:"Shared taxi from Elmina, GH₵ 15–25 each way. Agree the return before you get out.",
-      tip:"Small entry fee at the gate. Bring your own water and food; the beach bars are unreliable outside weekends." },
+      why:"The nicest beach for swimming on the central coast. It's a wide, clean bay with soft sand, twenty minutes past Elmina, and it's almost empty on weekdays.",
+      how:"Take a shared taxi from Elmina, GH₵ 15–25 each way. Agree the return trip with the driver before you get out.",
+      tip:"There's a small entry fee at the gate. Bring your own water and food, because the beach bars aren't always open on weekdays." },
 
     /* ---------------------------- WEST ----------------------------- */
     { id:"busua", n:"Busua Beach & surf school", a:"Busua", r:"west", lat:4.7975, lon:-1.9370, t:["beach","chill","music"], d:2, cost:80, tr:280, star:3,
       when:"Year round; biggest swell July–September",
-      why:"Ghana's surf town, and the friendliest place on this coast. Ahanta Waves, the first Ghanaian-owned surf school and started by a man from Busua, will get you standing up in an afternoon for around GH₵ 60–80 a lesson. The rest of the day is a beach with bonfires, cheap lodges and a village that hasn't been swallowed by any of it.",
-      how:"Coach from Circle or Kaneshie to Takoradi (GH₵ 80–130, five hours), then a tro-tro to Agona junction and a shared taxi down to Busua.",
-      tip:"Two nights minimum. Walk to Dixcove and its 17th-century fort at low tide, and eat wherever the guys at the surf school eat." },
+      why:"Ghana's surf town, and a very friendly place. Ahanta Waves is the first Ghanaian-owned surf school, started by a man from Busua, and a lesson costs around GH₵ 60–80. Most beginners are standing up by the end of the afternoon. There are beach bonfires and cheap lodges, and it still feels like a village.",
+      how:"Take a coach from Circle or Kaneshie to Takoradi (GH₵ 80–130, five hours), then a tro-tro to Agona junction and a shared taxi down to Busua.",
+      tip:"Stay at least two nights. At low tide you can walk to Dixcove and its 17th-century fort. For food, ask the people at the surf school where they eat." },
 
     { id:"capethreepoints", n:"Cape Three Points", a:"Ahanta West", r:"west", lat:4.7450, lon:-2.0880, t:["hike","beach","wild"], d:0.7, cost:60, tr:300, star:2,
       when:"Dry season, when the track is passable",
-      why:"The southernmost point of Ghana, and the closest land in the world to where the equator meets the prime meridian. A lighthouse on a headland, forest behind it, and nobody there.",
-      how:"From Busua, a shared taxi or motorbike via Agona and Princess Town. Rough road; the last stretch is a track.",
-      tip:"Go as a day trip out of Busua with a driver who will wait. The lighthouse keeper will show you up for a tip." },
+      why:"The southernmost point of Ghana, and the closest land in the world to where the equator meets the prime meridian. There's a lighthouse on the headland with forest behind it, and you'll probably have it to yourself.",
+      how:"From Busua, take a shared taxi or motorbike via Agona and Princess Town. The road is rough and the last part is a dirt track.",
+      tip:"Do it as a day trip from Busua with a driver who'll wait for you. The lighthouse keeper will take you up for a small tip." },
 
     { id:"akwidaa", n:"Akwidaa & Green Turtle Lodge", a:"Akwidaa", r:"west", lat:4.7550, lon:-1.9800, t:["beach","chill","wild"], d:1.5, cost:60, tr:290, star:2,
       when:"Turtle nesting November–March",
-      why:"An off-grid eco-lodge on a beach with nothing else on it, running on solar, composting toilets and locally caught fish. Leatherback and olive ridley turtles nest on this sand in the dry season, and you can walk the night patrols.",
-      how:"From Busua, taxi or tro-tro to Akwidaa, about an hour on a bad road.",
-      tip:"Bring cash and a torch. There are no shops, no signal to speak of, and that is the entire proposition." },
+      why:"An off-grid eco-lodge on a beach with nothing else around. It runs on solar power, has composting toilets and serves locally caught fish. Leatherback and olive ridley turtles nest here in the dry season, and you can join the night patrols.",
+      how:"From Busua, take a taxi or tro-tro to Akwidaa. It's about an hour on a bad road.",
+      tip:"Bring cash and a torch. There are no shops and almost no phone signal, so come prepared." },
 
     { id:"nzulezu", n:"Nzulezu stilt village", a:"Beyin, Western", r:"west", lat:5.0250, lon:-2.5600, t:["wild","craft","chill"], d:1, cost:120, tr:330, star:3,
       when:"Dry season; canoe runs year round",
-      why:"An entire village built on stilts over Lake Tadane, reached by an hour's paddle through a channel in the reeds. People have lived out here for around five centuries. The paddle in is as good as the village: silent, green, low to the water.",
-      how:"From Busua or Takoradi, tro-tro west to Beyin (GH₵ 30–50), where the community tourism office sells the canoe trip and guide.",
-      tip:"Go early; the paddlers stop in the afternoon. It is a living village, so ask before photographing anybody, and buy something from the shop at the far end." },
+      why:"A whole village built on stilts over Lake Tadane. You get there by canoe, about an hour's paddle through a channel in the reeds. People have lived here for around five hundred years. The canoe trip is quiet and green, and it's as good as the village itself.",
+      how:"From Busua or Takoradi, take a tro-tro west to Beyin (GH₵ 30–50). The community tourism office there sells the canoe trip with a guide.",
+      tip:"Go early, because the paddlers stop in the afternoon. People live here, so ask before you photograph anyone. It's good to buy something from the shop at the far end." },
 
     { id:"ankasa", n:"Ankasa Conservation Area", a:"Western", r:"west", lat:5.2600, lon:-2.6400, t:["wild","hike"], d:1.5, cost:150, tr:340, star:1,
       when:"Dry season; it is rainforest, so bring rain",
-      why:"Ghana's wettest and most biodiverse rainforest, up against the Ivorian border: bongo, forest elephant, Diana monkey, and around 600 butterfly species. Barely visited, seriously wild, and you will need a guide.",
-      how:"Tro-tro from Takoradi towards Elubo and ask for Ankasa gate. Camping and basic huts inside.",
-      tip:"Two nights or do not bother. The good trails and the Bamboo Cathedral need a full day each." },
+      why:"Ghana's wettest rainforest and the one with the most wildlife, right by the border with Côte d'Ivoire. It has bongo, forest elephants, Diana monkeys and around 600 kinds of butterfly. Very few people visit, and you'll need a guide.",
+      how:"Take a tro-tro from Takoradi towards Elubo and ask for the Ankasa gate. You can camp or stay in basic huts inside.",
+      tip:"Plan for two nights. The good trails and the Bamboo Cathedral each take a full day." },
 
     { id:"axim", n:"Axim & Fort St Anthony", a:"Axim", r:"west", lat:4.8680, lon:-2.2400, t:["roots","beach"], d:0.5, cost:40, tr:310, star:1,
       when:"On the way to Beyin",
-      why:"The second-oldest European fort in Ghana, built by the Portuguese in 1515, standing over a working fishing town and a good long beach.",
+      why:"The second-oldest European fort in Ghana, built by the Portuguese in 1515. It stands above a busy fishing town and a good long beach.",
       how:"Any tro-tro between Takoradi and Elubo stops in Axim.",
-      tip:"A natural stop between Busua and Nzulezu rather than a destination in itself." },
+      tip:"It works best as a stop between Busua and Nzulezu. You don't need to make a separate trip for it." },
 
     { id:"takoradi", n:"Takoradi Market Circle", a:"Takoradi", r:"west", lat:4.8950, lon:-1.7560, t:["city","food"], d:0.3, cost:0, tr:250, star:1,
       when:"Mornings",
-      why:"A vast circular market laid out around a roundabout, and the transport hub for everything in the west. Good fabric, better food, and no other tourists.",
-      how:"Every coach west terminates here. It is the junction you will pass through on the way to Busua whether you plan to or not.",
-      tip:"If you arrive late and need a bed before the coast, this is where you get one. Otherwise, keep moving." },
+      why:"A huge circular market built around a roundabout, and the main transport hub for the west. The fabric and the food are good, and you won't see many other tourists.",
+      how:"Every coach going west ends here. You'll pass through on the way to Busua.",
+      tip:"If you arrive late, it's a sensible place to spend the night before heading to the coast. Otherwise you can carry straight on." },
 
     /* -------------------------- ASHANTI ---------------------------- */
     { id:"manhyia", n:"Manhyia Palace Museum", a:"Kumasi", r:"ashanti", lat:6.7055, lon:-1.6180, t:["roots","craft"], d:0.3, cost:80, tr:200, star:3,
       when:"Daily; go for an Akwasidae if you can",
-      why:"The palace of the Asantehene, king of the Asante, whose court still functions as it has for three hundred years. Gold regalia, the Golden Stool's story, and the war with the British told from the Asante side, which is not the version you were taught.",
-      how:"Coach from Circle or Neoplan to Kumasi (GH₵ 120–200, four to five hours), then a taxi.",
-      tip:"Every sixth Sunday is Akwasidae, when the king holds court in public and the drums, umbrellas and gold come out. Ask reception for the next date. It is the best cultural day in the country." },
+      why:"The palace of the Asantehene, the king of the Asante. His court still works the way it has for three hundred years. You'll see gold regalia, hear the story of the Golden Stool, and learn about the wars with the British from the Asante side.",
+      how:"Take a coach from Circle or Neoplan to Kumasi (GH₵ 120–200, four to five hours), then a taxi.",
+      tip:"Every sixth Sunday is Akwasidae, when the king holds court in public with drums, umbrellas and gold. It's a wonderful day to be there. Ask reception for the next date." },
 
     { id:"kejetia", n:"Kejetia Market", a:"Kumasi", r:"ashanti", lat:6.6960, lon:-1.6220, t:["city","food","craft"], d:0.4, cost:0, tr:200, star:3,
       when:"Any weekday morning",
-      why:"One of the largest markets in West Africa. Tens of thousands of stalls, now half rehoused in an enormous new building and half still sprawling across the old ground. You will get lost. That is what it is for.",
-      how:"Central Kumasi, walkable from most of the city's lodgings.",
-      tip:"Hire a boy to guide you for a few cedis rather than fighting it alone. Go with a plan for what you're buying, or you will come out with nothing but a story." },
+      why:"One of the largest markets in West Africa, with tens of thousands of stalls. About half are in a huge new building and the rest still spread across the old site. You'll probably get lost, and that's fine.",
+      how:"It's in central Kumasi, and you can walk there from most places to stay.",
+      tip:"It's worth paying one of the local boys a few cedis to guide you. Decide what you want to buy before you go in, or it's easy to wander for hours." },
 
     { id:"bonwire", n:"Bonwire kente village", a:"near Kumasi", r:"ashanti", lat:6.7800, lon:-1.4900, t:["craft"], d:0.4, cost:60, tr:230, star:3,
-      when:"Weekday mornings, when looms are running",
-      why:"The village where kente comes from. Narrow strips woven on hand looms by men who learned it from their fathers, each pattern carrying a name and a proverb. Sit down at a loom and try. You will be bad at it, and they will enjoy that.",
-      how:"Tro-tro from Kumasi towards Effiduase and ask for Bonwire, GH₵ 10–20, forty minutes.",
-      tip:"Real kente is heavy, hand-woven in strips and expensive. The cheap stuff is machine-printed and there is nothing wrong with buying it. Just know which one you are buying, and ask what the pattern means." },
+      when:"Weekday mornings, when the weavers are working",
+      why:"This is the village kente comes from. Men weave it in narrow strips on hand looms, a skill passed down from their fathers. Every pattern has a name and a proverb. You can sit at a loom and try it yourself. It's harder than it looks.",
+      how:"Take a tro-tro from Kumasi towards Effiduase and ask for Bonwire, GH₵ 10–20, forty minutes.",
+      tip:"Real kente is heavy, hand-woven in strips and expensive. The cheaper cloth is machine-printed, and it's fine to buy that too. Just check which one you're paying for, and ask what the pattern means." },
 
     { id:"ntonso", n:"Ntonso adinkra village", a:"near Kumasi", r:"ashanti", lat:6.8480, lon:-1.6320, t:["craft","art"], d:0.3, cost:60, tr:230, star:2,
       when:"Weekdays",
-      why:"Adinkra symbols are the visual proverbs you will see on everything in Ghana. They are stamped with hand-carved calabash blocks and a black dye boiled from badie bark. At Ntonso you see the bark boiled and stamp your own cloth with the symbols you choose.",
-      how:"Tro-tro from Kumasi towards Mampong, GH₵ 10–20, thirty-five minutes.",
-      tip:"Pick your symbols for their meanings rather than their looks. <em>Gye nyame</em>, <em>sankofa</em> and <em>dwennimmen</em> all say something, and your guide will explain each one. It makes the best gift you'll bring home." },
+      why:"Adinkra symbols are the small designs you'll see on cloth, walls and buildings all over Ghana. Each one stands for a proverb. They're stamped with blocks carved from calabash, using a black dye made by boiling badie bark. At Ntonso you can watch the dye being made and stamp your own cloth.",
+      how:"Take a tro-tro from Kumasi towards Mampong, GH₵ 10–20, thirty-five minutes.",
+      tip:"Choose your symbols for what they mean. <em>Gye nyame</em>, <em>sankofa</em> and <em>dwennimmen</em> each have a meaning, and your guide will explain them. A cloth you've stamped yourself makes a lovely gift." },
 
     { id:"ahwiaa", n:"Ahwiaa wood carvers' village", a:"near Kumasi", r:"ashanti", lat:6.7690, lon:-1.6120, t:["craft"], d:0.2, cost:20, tr:220, star:1,
       when:"Weekdays",
-      why:"A single road lined with carvers making Asante stools, the object at the centre of the whole culture. Every stool has a meaning, and no chief sits on the wrong one.",
-      how:"On the Mampong road, same tro-tro as Ntonso. Do both in one morning.",
-      tip:"A small stool packs flat-ish and survives a rucksack. Ask what the design means before you choose one; some are for chiefs, some for brides, one is for the dead." },
+      why:"One road lined with carvers making Asante stools. The stool is very important in Asante culture, and each design has its own meaning.",
+      how:"It's on the Mampong road, on the same tro-tro as Ntonso. You can do both in one morning.",
+      tip:"A small stool fits in a rucksack. Ask what the design means before you choose. Some are for chiefs, some are for brides and one is for the dead." },
 
     { id:"culturalcentre", n:"Kumasi Cultural Centre", a:"Kumasi", r:"ashanti", lat:6.6900, lon:-1.6250, t:["craft","roots"], d:0.3, cost:50, tr:200, star:2,
       when:"Daytime",
-      why:"A leafy compound with the Prempeh II Jubilee Museum, a craft village of weavers, carvers and brass casters at work, and traditional Asante architecture rebuilt to scale. The easiest place to see six crafts in one afternoon.",
-      how:"Central Kumasi, short taxi from anywhere in town.",
-      tip:"The lost-wax brass casters are the ones to watch, making goldweights the same way they were made six hundred years ago." },
+      why:"A leafy compound with the Prempeh II Jubilee Museum, a craft village where weavers, carvers and brass casters work, and full-size traditional Asante buildings. You can see several crafts in one afternoon.",
+      how:"It's in central Kumasi, a short taxi ride from anywhere in town.",
+      tip:"Make time for the brass casters. They make goldweights using the lost-wax method, the same way it was done six hundred years ago." },
 
     { id:"bosomtwe", n:"Lake Bosomtwe", a:"Ashanti", r:"ashanti", lat:6.5080, lon:-1.4130, t:["chill","wild","hike"], d:1, cost:50, tr:230, star:2,
       when:"Any time; best on a weekday",
-      why:"A meteorite crater filled with water, ringed by green hills and thirty villages, and sacred to the Asante, who say the souls of the dead come here to say goodbye. Swim, kayak, walk the crater rim, sleep in a lodge on the shore.",
-      how:"Tro-tro from Kumasi to Abono, GH₵ 12–20, an hour.",
-      tip:"Traditionally, fishing is done from a single plank of wood, and there are days when the lake is not to be touched at all. Ask before you swim." },
+      why:"A lake in a meteorite crater, surrounded by green hills and about thirty villages. It's sacred to the Asante, who say the souls of the dead come here to say goodbye. You can swim, kayak, walk around the crater rim and stay in a lodge by the water.",
+      how:"Take a tro-tro from Kumasi to Abono, GH₵ 12–20, about an hour.",
+      tip:"By tradition people fish here from a single plank of wood, and on some days nobody is allowed in the lake at all. Ask before you swim." },
 
     { id:"boabeng", n:"Boabeng-Fiema Monkey Sanctuary", a:"Bono East", r:"ashanti", lat:7.7180, lon:-1.7000, t:["wild"], d:0.4, cost:60, tr:260, star:2,
       when:"Early morning or late afternoon feeding",
-      why:"Two villages where mona and black-and-white colobus monkeys are sacred, protected by taboo rather than by fence for at least two centuries. They live in the trees over people's houses. There is a cemetery for the monkeys.",
-      how:"On the road north from Kumasi towards Tamale. Tro-tro to Nkoranza, then a taxi to Fiema. A natural stop if you are heading to Mole overland.",
-      tip:"Come at feeding time and the monas will sit on you. Colobus are shyer and stay high, so bring something to look through." },
+      why:"In these two villages, mona and black-and-white colobus monkeys are sacred. Local taboo has protected them for at least two hundred years, and they live in the trees above people's houses. There's even a cemetery for the monkeys.",
+      how:"It's on the road north from Kumasi towards Tamale. Take a tro-tro to Nkoranza, then a taxi to Fiema. It's an easy stop if you're going to Mole by road.",
+      tip:"Come at feeding time and the mona monkeys will climb on you. The colobus are shyer and stay high up, so bring binoculars if you have them." },
 
     { id:"kintampo", n:"Kintampo Falls", a:"Bono East", r:"ashanti", lat:8.0570, lon:-1.7280, t:["hike","chill"], d:0.25, cost:40, tr:280, star:1,
-      when:"Wet season, when it is running hard",
-      why:"Three drops of falling water in forest, with steps down and a pool at the bottom you can stand under. Not Ghana's biggest, but it is right on the north road and breaks a very long bus day.",
-      how:"Directly off the Kumasi–Tamale highway. Any northbound coach will stop if you ask.",
-      tip:"The single best reason to break the Kumasi–Tamale journey instead of doing it in one brutal sitting." },
+      when:"Wet season, when there's plenty of water",
+      why:"A waterfall in three stages, set in forest, with steps down to a pool where you can stand under the water. It isn't Ghana's biggest, but it's right on the road north and makes a good break on a long bus day.",
+      how:"It's just off the Kumasi–Tamale highway. Any coach going north will stop if you ask.",
+      tip:"Stopping here is a good way to split the long Kumasi–Tamale journey." },
 
     /* ---------------------------- VOLTA ---------------------------- */
     { id:"wli", n:"Wli Waterfalls", a:"Wli, near Hohoe", r:"volta", lat:7.1200, lon:0.5920, t:["hike","wild"], d:1, cost:80, tr:200, star:3,
       when:"June–October for volume; any time for the walk",
-      why:"The tallest waterfall in West Africa, dropping off an escarpment into a pool you can swim in, with thousands of fruit bats wheeling over the cliff above it. The lower falls are a flat forty-minute stroll. The upper falls are a serious two-hour climb over the ridge, and worth every step.",
-      how:"Coach or tro-tro from Tudu to Hohoe (GH₵ 50–80, four to five hours), then a shared taxi to Wli, GH₵ 10–15. Guide fee at the visitor centre is compulsory and cheap.",
-      tip:"Do the upper falls in the morning and the lower in the afternoon. Take shoes with grip and something dry in a bag. You will get soaked at the bottom whether you swim or not." },
+      why:"The tallest waterfall in West Africa. It drops into a pool you can swim in, and thousands of fruit bats fly around the cliff above. The lower falls are an easy, flat forty-minute walk. The upper falls are a steep two-hour climb over the ridge, and worth the effort.",
+      how:"Take a coach or tro-tro from Tudu to Hohoe (GH₵ 50–80, four to five hours), then a shared taxi to Wli for GH₵ 10–15. You have to take a guide from the visitor centre, and it doesn't cost much.",
+      tip:"Do the upper falls in the morning and the lower falls in the afternoon. Wear shoes with good grip and keep something dry in a bag. You'll get wet at the bottom even if you don't swim." },
 
     { id:"afadja", n:"Mount Afadja (Afadjato)", a:"Liati Wote", r:"volta", lat:6.9670, lon:0.5900, t:["hike"], d:0.5, cost:60, tr:200, star:2,
       when:"Start before 8am",
-      why:"Ghana's highest mountain at 885 metres, straight up through farmland and forest to a summit looking into Togo. Three to four hours return, steep the whole way, and genuinely hard in the heat.",
-      how:"Shared taxi from Hohoe to Liati Wote, GH₵ 15–25. A guide from the village office is required, around GH₵ 30–40.",
-      tip:"Combine it with Tagbo Falls in the same village: climb in the morning, swim under the falls in the afternoon. Take two litres of water each; there is nothing on the mountain." },
+      why:"Ghana's highest mountain, at 885 metres. The path goes straight up through farmland and forest to a summit where you can see into Togo. It takes three to four hours there and back. It's steep all the way and tough in the heat.",
+      how:"Take a shared taxi from Hohoe to Liati Wote, GH₵ 15–25. You need a guide from the village office, around GH₵ 30–40.",
+      tip:"Tagbo Falls is in the same village, so you can climb in the morning and swim under the falls in the afternoon. Carry two litres of water each, because there's nowhere to buy any on the mountain." },
 
     { id:"tafiatome", n:"Tafi Atome Monkey Sanctuary", a:"Tafi Atome", r:"volta", lat:6.9230, lon:0.4390, t:["wild","chill"], d:0.3, cost:60, tr:190, star:2,
       when:"Early morning feeding",
-      why:"Mona monkeys held sacred by the village and protected as a community project since the early nineties. They come down out of the trees and take bananas from your hand, and the village runs the whole thing itself.",
-      how:"Shared taxi from Hohoe or Ho towards Kpando and ask for Tafi Atome. Homestays available in the village.",
-      tip:"The homestay is the point. Staying overnight with a family here is one of the warmest experiences in the country, and the money goes straight into the village." },
+      why:"The village treats its mona monkeys as sacred and has protected them as a community project since the early 1990s. The monkeys come down from the trees and take bananas from your hand. The village runs everything itself.",
+      how:"Take a shared taxi from Hohoe or Ho towards Kpando and ask for Tafi Atome. You can stay with a family in the village.",
+      tip:"We'd recommend the homestay. The families are very welcoming, and the money goes straight to the village." },
 
     { id:"amedzofe", n:"Amedzofe & Ote Falls", a:"Amedzofe", r:"volta", lat:6.8480, lon:0.4280, t:["hike","chill"], d:1, cost:70, tr:190, star:2,
       when:"Year round; cool all year",
-      why:"The highest settlement in Ghana, on a ridge in the Avatime hills, cool enough to need a jumper at night. Mount Gemi with its iron cross is a twenty-minute climb for a view over three valleys; Ote Falls is a steep scramble down to a curtain of water.",
-      how:"Tro-tro from Ho towards Amedzofe, GH₵ 15–25, about an hour of switchbacks.",
-      tip:"Stay the night up here rather than in Ho. Waking above the cloud in the Volta hills is a completely different Ghana." },
+      why:"The highest village in Ghana, on a ridge in the Avatime hills. It's cool enough at night that you'll want a jumper. Mount Gemi, with its iron cross, is a twenty-minute climb and looks out over three valleys. Ote Falls is a steep scramble down to the water.",
+      how:"Take a tro-tro from Ho towards Amedzofe, GH₵ 15–25. It's about an hour on a winding road.",
+      tip:"Stay the night up here instead of in Ho if you can. Waking up above the clouds is lovely." },
 
     { id:"tagbo", n:"Tagbo Falls", a:"Liati Wote", r:"volta", lat:7.0300, lon:0.5860, t:["hike","chill"], d:0.4, cost:50, tr:200, star:1,
       when:"Wet season",
-      why:"A quieter, mossier waterfall than Wli reached through cocoa farms and stream crossings, with a cold pool at the base and usually nobody else in it.",
-      how:"Same village as Afadjato. Liati Wote, shared taxi from Hohoe. Village guide required.",
-      tip:"If Wli was full of coaches, this is the antidote. Forty-five minutes each way." },
+      why:"A quieter waterfall than Wli. You walk in through cocoa farms and across a few streams, and there's a cold pool at the bottom that's usually empty.",
+      how:"It's in Liati Wote, the same village as Afadjato. Take a shared taxi from Hohoe. You need a village guide.",
+      tip:"A good choice if Wli feels too busy. The walk is about forty-five minutes each way." },
 
     { id:"ho", n:"Ho & Mount Adaklu", a:"Ho", r:"volta", lat:6.6010, lon:0.4710, t:["city","hike"], d:1, cost:40, tr:150, star:1,
       when:"Any time",
-      why:"The Volta regional capital: a relaxed town with a good market, a museum, and Mount Adaklu rising out of the plain south of it, a hot and steep two-hour climb with a huge view at the top.",
-      how:"Coach or tro-tro from Tudu to Ho, GH₵ 40–60, three hours. The natural base for the whole region.",
-      tip:"Base yourself in Ho for two nights and day-trip Amedzofe and Tafi Atome, then move up to Hohoe for Wli." },
+      why:"The capital of the Volta Region. It's a relaxed town with a good market and a museum. Mount Adaklu is just to the south. It's a hot, steep two-hour climb with a big view from the top.",
+      how:"Take a coach or tro-tro from Tudu to Ho, GH₵ 40–60, three hours. It's a good base for the whole region.",
+      tip:"Stay in Ho for two nights and visit Amedzofe and Tafi Atome as day trips, then move up to Hohoe for Wli." },
 
     { id:"keta", n:"Keta lagoon & Fort Prinzenstein", a:"Keta", r:"volta", lat:5.9180, lon:0.9900, t:["roots","beach","wild"], d:1, cost:50, tr:180, star:1,
       when:"November for Hogbetsotso",
-      why:"A strip of land between a huge lagoon and the ocean, with a Danish slave fort half eaten by the sea, salt pans, and enormous flocks of migratory birds. In early November the Anlo Ewe hold Hogbetsotso, remembering their escape from a tyrant king by walking backwards.",
-      how:"Tro-tro from Tudu towards Aflao and get off at Keta, GH₵ 40–60, about three hours.",
-      tip:"The sea has taken half of Fort Prinzenstein and is still taking it. Go before it finishes." },
+      why:"A strip of land between a big lagoon and the ocean. There's a Danish slave fort that the sea has partly washed away, salt pans, and huge flocks of migrating birds. In early November the Anlo Ewe hold the Hogbetsotso festival, which remembers how their ancestors escaped a cruel king by walking backwards.",
+      how:"Take a tro-tro from Tudu towards Aflao and get off at Keta, GH₵ 40–60, about three hours.",
+      tip:"The sea has already taken half of Fort Prinzenstein and it's still eroding, so see it while you can." },
 
     /* ---------------------------- NORTH ---------------------------- */
     { id:"mole", n:"Mole National Park", a:"Damongo, Savannah", r:"north", lat:9.2600, lon:-1.8500, t:["wild","hike"], d:2.5, cost:250, tr:420, star:3,
       when:"Dry season, January–April, when animals come to the waterholes",
-      why:"Ghana's great park: 4,800 square kilometres of savannah with elephants, roan antelope, warthogs, baboons and around 300 bird species. The walking safari is the thing to do: an armed ranger, on foot, at 6.30am, getting you close enough to elephants that you can hear them eat. The lodge sits on an escarpment over two waterholes, so you can watch elephants from the pool.",
-      how:"Long. Overnight coach from Neoplan station at Circle to Tamale (GH₵ 180–280, twelve hours), then a bus or shared taxi to Damongo and the park gate (three hours). Or fly Accra–Tamale in an hour for GH₵ 700–1,200 and save a day each way.",
-      tip:"Two nights minimum: two morning walking safaris and one afternoon drive. Book the walk the evening before at the gate. The elephants are most reliable January to April, when the water is scarce." },
+      why:"Ghana's biggest national park, with 4,800 square kilometres of savannah. It has elephants, roan antelope, warthogs, baboons and around 300 kinds of bird. The walking safari is the highlight. You set off on foot at 6.30am with an armed ranger and can get quite close to the elephants. The lodge sits above two waterholes, so you can sometimes watch elephants from the pool.",
+      how:"It's a long trip. Take an overnight coach from Neoplan station at Circle to Tamale (GH₵ 180–280, twelve hours), then a bus or shared taxi to Damongo and the park gate (three hours). You can also fly from Accra to Tamale in an hour for GH₵ 700–1,200, which saves a day each way.",
+      tip:"Stay at least two nights so you can do two morning walking safaris and one afternoon drive. Book the walk at the gate the evening before. You're most likely to see elephants from January to April, when water is scarce." },
 
     { id:"larabanga", n:"Larabanga Mosque", a:"Larabanga", r:"north", lat:9.2180, lon:-1.8580, t:["roots","craft"], d:0.15, cost:50, tr:420, star:2,
       when:"On the way in or out of Mole",
-      why:"A small mud-and-stick mosque, whitewashed, buttressed and pyramid-towered, in the Sudanese style. One of the oldest in West Africa, and the most striking building in the country. There is a stone beside the road that they say could not be moved.",
-      how:"Six kilometres from Mole gate; every vehicle passes it. Non-Muslims view from outside.",
-      tip:"There is a set community fee and a guide. Pay at the village office rather than to whoever approaches you first. Dress covered." },
+      why:"A small whitewashed mosque built of mud and sticks in the Sudanese style, with buttresses and pointed towers. It's one of the oldest mosques in West Africa and a very striking building. Beside the road there's a stone that, according to local legend, could never be moved.",
+      how:"It's six kilometres from the Mole gate and every vehicle passes it. Non-Muslims can look from outside.",
+      tip:"There's a fixed community fee and a guide. Pay at the village office, not to people who come up to you. Please dress modestly." },
 
     { id:"mognori", n:"Mognori Eco Village canoe safari", a:"near Mole", r:"north", lat:9.2320, lon:-1.7700, t:["wild","chill","craft"], d:0.4, cost:80, tr:420, star:2,
       when:"Late afternoon, on the river",
-      why:"A village on the edge of Mole running its own tourism: a dugout canoe down the river past crocodiles and kingfishers, a shea butter demonstration, and a night of drumming if you stay. The money stays in the village.",
-      how:"Arranged at Mole motel reception or directly with the village, a short drive from the park gate.",
-      tip:"Do this on your non-safari afternoon. Buy the shea butter. It is made in front of you and costs a fraction of Accra prices." },
+      why:"A village on the edge of Mole that runs its own tourism. You can take a dugout canoe down the river past crocodiles and kingfishers, watch shea butter being made, and hear drumming at night if you stay over. The money stays in the village.",
+      how:"You can arrange it at the Mole motel reception or directly with the village. It's a short drive from the park gate.",
+      tip:"This fits well on the afternoon you're not on safari. The shea butter is made in front of you and costs much less than in Accra." },
 
     { id:"paga", n:"Paga Crocodile Pond", a:"Paga, Upper East", r:"north", lat:10.9820, lon:-1.1100, t:["wild"], d:0.25, cost:100, tr:520, star:2,
-      when:"Any time; they're always there",
-      why:"Sacred crocodiles that the village believes carry the souls of ancestors, and which have therefore never been hunted for centuries. A guide calls one out of the water with a live chicken and you sit behind it holding its tail. It is completely mad, and completely real.",
-      how:"From Bolgatanga, shared taxi or tro-tro north to Paga, GH₵ 15–25, forty minutes. Right on the Burkina border.",
-      tip:"The fee covers the guide and the chicken. Also here: the Pikworo slave camp, a rock outcrop where captives were held and where the auction block still stands. Sobering, and almost nobody goes." },
+      when:"Any time",
+      why:"The village believes these crocodiles carry the souls of their ancestors, so they've been left alone for centuries. A guide calls one out of the water with a live chicken, and you can sit behind it and hold its tail. It sounds unbelievable, but it's real.",
+      how:"From Bolgatanga, take a shared taxi or tro-tro north to Paga, GH₵ 15–25, forty minutes. It's right on the border with Burkina Faso.",
+      tip:"The fee covers the guide and the chicken. Nearby is the Pikworo slave camp, a rocky site where captives were held. The auction block is still there. It's a sad place, and few visitors go." },
 
     { id:"sirigu", n:"Sirigu painted houses (SWOPA)", a:"Sirigu, Upper East", r:"north", lat:10.8700, lon:-0.9200, t:["craft","art"], d:0.4, cost:60, tr:510, star:2,
       when:"Any time; harvest season is liveliest",
-      why:"The women of Sirigu paint the walls of their compounds with geometric patterns in earth pigments, a tradition passed mother to daughter. The women's organisation runs a gallery, a guesthouse and workshops where you paint a wall yourself.",
-      how:"Shared taxi from Bolgatanga, GH₵ 15–25, thirty minutes.",
-      tip:"Stay in the SWOPA guesthouse: round mud rooms, painted inside, and dinner cooked by the co-operative." },
+      why:"The women of Sirigu paint the walls of their homes with geometric patterns using earth colours. Mothers teach it to their daughters. The women's organisation runs a gallery, a guesthouse and workshops where you can paint a wall yourself.",
+      how:"Take a shared taxi from Bolgatanga, GH₵ 15–25, thirty minutes.",
+      tip:"The SWOPA guesthouse is a nice place to stay. The rooms are round mud huts, painted inside, and the co-operative cooks dinner." },
 
     { id:"tongo", n:"Tongo Hills & Tengzug shrine", a:"Upper East", r:"north", lat:10.6900, lon:-0.7800, t:["hike","roots"], d:0.5, cost:60, tr:500, star:2,
       when:"Morning, before the rock heats up",
-      why:"A landscape of balancing granite boulders with a Talensi settlement built into it, and at the top the Tengzug shrine, one of the most important in the region and still very much in use.",
-      how:"Shared taxi from Bolgatanga to Tongo, GH₵ 10–20, then a guide from the village.",
-      tip:"Men are traditionally asked to enter the shrine bare-chested. Take the village guide; wandering up alone is both rude and pointless." },
+      why:"Hills covered in huge balancing granite boulders, with a Talensi village built among them. At the top is the Tengzug shrine, one of the most important in the region, and it's still in use.",
+      how:"Take a shared taxi from Bolgatanga to Tongo, GH₵ 10–20, then a guide from the village.",
+      tip:"Men are traditionally asked to take their shirts off to enter the shrine. Please go with the village guide. Going up alone is considered rude." },
 
     { id:"bolga", n:"Bolgatanga craft market", a:"Bolgatanga", r:"north", lat:10.7860, lon:-0.8510, t:["craft","city"], d:0.3, cost:0, tr:490, star:2,
       when:"Market days run on a three-day cycle, so ask",
-      why:"Where the Bolga basket comes from: the tough hand-woven straw baskets sold for four times the price in every design shop in Europe. Also leather, smocks and the best straw hats in Ghana.",
-      how:"Bolgatanga is the Upper East capital; coaches from Tamale, GH₵ 60–90, three hours.",
-      tip:"Buy baskets here and nowhere else. Squash them flat in your pack and they pop back into shape. The traditional smock, worn by Nkrumah, is also made here." },
+      why:"This is where Bolga baskets come from. They're strong, hand-woven straw baskets that sell for about four times the price in shops in Europe. You'll also find leather goods, smocks and very good straw hats.",
+      how:"Bolgatanga is the capital of the Upper East. Coaches from Tamale cost GH₵ 60–90 and take three hours.",
+      tip:"This is the best place to buy baskets. You can squash them flat in your bag and they'll spring back into shape. The traditional smock that Nkrumah wore is made here too." },
 
     { id:"tamale", n:"Tamale", a:"Northern Region", r:"north", lat:9.4030, lon:-0.8400, t:["city","food"], d:0.5, cost:0, tr:380, star:1,
       when:"Any time; Damba festival in the Islamic calendar",
-      why:"The north's biggest city and a completely different Ghana: mostly Muslim, mostly Dagomba, flat and hot, and moving on a hundred thousand motorbikes. Good street food, a huge central market, and the gateway to everything above it.",
-      how:"Overnight coach from Neoplan at Circle (GH₵ 180–280, twelve hours) or an hour's flight.",
-      tip:"Rent a motorbike or take the yellow-yellow (motor tricycle) rather than walking. The city is spread out and the sun is not a joke. Try tuo zaafi, the northern staple." },
+      why:"The biggest city in the north, and it feels very different from the south. It's mostly Muslim and mostly Dagomba, flat and hot, and everyone gets around by motorbike. There's good street food and a huge central market, and it's the starting point for everything further north.",
+      how:"Take an overnight coach from Neoplan at Circle (GH₵ 180–280, twelve hours) or fly in an hour.",
+      tip:"The city is spread out and the sun is strong, so rent a motorbike or take a yellow-yellow (a motor tricycle) instead of walking. Try tuo zaafi, the main dish in the north." },
 
     { id:"wechiau", n:"Wechiau Hippo Sanctuary", a:"Upper West", r:"north", lat:9.7800, lon:-2.6900, t:["wild","chill"], d:1.5, cost:150, tr:520, star:1,
       when:"November–April, when hippos are visible",
-      why:"A community-run reserve on the Black Volta where you take a dugout canoe out at dawn to find hippos, with Burkina Faso on the far bank. Sleep in a hippo hide or on a platform in a tree.",
-      how:"From Wa, shared taxi to Wechiau, GH₵ 20–35, then transport down to the river.",
-      tip:"Far off any normal route and worth it only if you are already in the Upper West. Combine with Wa's chief's palace and the mud mosque at Nakore." }
+      why:"A community-run reserve on the Black Volta river. You go out in a dugout canoe at dawn to look for hippos, with Burkina Faso on the other bank. You can sleep in a hippo hide or on a platform in a tree.",
+      how:"From Wa, take a shared taxi to Wechiau, GH₵ 20–35, then transport down to the river.",
+      tip:"It's a long way from the usual routes, so it only makes sense if you're already in the Upper West. While you're there, you can also see the chief's palace in Wa and the mud mosque at Nakore." }
   ];
 
   /* --- Six routes that guests keep coming back and recommending. -------- */
   var ROUTES = [
     { id:"r0", n:"One day in Accra", days:"24 hours", cost:"≈ GH₵ 400", t:["city","roots","food","music"],
-      blurb:"You land tomorrow and leave the day after, or you have one day before the bus north. This is the version that gets you the city rather than a list of buildings. It is a long day and it is worth it.",
+      blurb:"If you only have one day in Accra, this plan covers the main sights. It's a long day, so start early.",
       legs:[
-        { d:"6.30am", n:"Waakye at the end of the street", p:"Out of the gate and towards Circle. Eat where the queue is. This is breakfast the way the city eats it, and it costs less than a coffee at home.", hop:"Walk, 10 min" },
-        { d:"7.30am", n:"Jamestown, before the heat", p:"Fishing beach at full tilt, hundreds of painted canoes landing the day's catch, and the lighthouse for the whole city at once. Go with a Bukom guide rather than alone with a camera.", hop:"Bolt · GH₵ 35–50" },
-        { d:"10am", n:"Kwame Nkrumah Memorial Park", p:"Where independence was declared, and where he is buried. Twenty minutes' walk from Jamestown along High Street. Understand this and the rest of the day reads differently.", hop:"Walk, 20 min · GH₵ 100 entry" },
-        { d:"11.30am", n:"Makola", p:"Straight into the market. Buy a half-piece of wax print, get the price down, and take nothing valuable in with you.", hop:"Walk, 10 min" },
-        { d:"1pm", n:"Banku and tilapia", p:"Sit down somewhere with plastic chairs and a grill going. Whole fish, fermented corn dough, pepper sauce that means it.", hop:"Wherever is busy" },
-        { d:"2.30pm", n:"Sit out the heat", p:"The National Museum if you want to keep going, the hostel if you are honest with yourself. One in the afternoon in Accra is not for walking about.", hop:"Bolt · GH₵ 25" },
-        { d:"5pm", n:"Black Star Square at golden hour", p:"The arch, the parade ground and the Atlantic hitting the sea wall. The best photograph in the city, half an hour before sunset.", hop:"Bolt · GH₵ 30" },
-        { d:"6.30pm", n:"Osu, on foot", p:"Kelewele off a corner cart, khebab smoke, and the whole street out. Eat standing up before you sit down anywhere.", hop:"Walk from the square, 20 min" },
-        { d:"8.30pm", n:"Republic Bar", p:"Highlife spilling onto the street, one Kokroko, and a conversation with somebody who lives here. Bolt home whenever it ends.", hop:"Bolt back · GH₵ 25–40" }
+        { d:"6.30am", n:"Waakye at the end of the street", p:"Walk out of the gate towards Circle and eat wherever the queue is longest. Waakye is what most of Accra has for breakfast, and it's cheap.", hop:"Walk, 10 min" },
+        { d:"7.30am", n:"Jamestown, early", p:"The fishing beach is at its busiest in the morning, with hundreds of painted canoes bringing in the catch. Climb the lighthouse for the view. Please go with a guide from Bukom.", hop:"Bolt · GH₵ 35–50" },
+        { d:"10am", n:"Kwame Nkrumah Memorial Park", p:"This is where independence was declared, and where Nkrumah is buried. It's a twenty-minute walk from Jamestown along High Street.", hop:"Walk, 20 min · GH₵ 100 entry" },
+        { d:"11.30am", n:"Makola", p:"Go straight into the market. You could buy a half-piece of wax print and practise bargaining. Leave valuables at the hostel.", hop:"Walk, 10 min" },
+        { d:"1pm", n:"Banku and tilapia", p:"Find a spot with plastic chairs and a grill going. Order a whole grilled fish with banku, which is fermented corn dough, and pepper sauce.", hop:"Anywhere busy" },
+        { d:"2.30pm", n:"Rest during the heat", p:"It's too hot to walk around in the early afternoon. Visit the National Museum if you still have energy, or come back to the hostel for a rest.", hop:"Bolt · GH₵ 25" },
+        { d:"5pm", n:"Black Star Square at sunset", p:"See the arch, the parade ground and the sea wall. The light is best about half an hour before sunset.", hop:"Bolt · GH₵ 30" },
+        { d:"6.30pm", n:"Osu, on foot", p:"Buy kelewele from a street cart, try some khebab, and walk the street while it's busy.", hop:"Walk from the square, 20 min" },
+        { d:"8.30pm", n:"Republic Bar", p:"End the night with live highlife. Try one Kokroko and chat to people. Take a Bolt home when you're done.", hop:"Bolt back · GH₵ 25–40" }
       ] },
 
     { id:"r1", n:"Forty-eight hours in Accra", days:"2 days", cost:"≈ GH₵ 900", t:["city","roots","music","food"],
-      blurb:"You have a connecting flight or a short window. This is the version of Accra that makes people come back.",
+      blurb:"Good for a stopover or a short stay. It covers the best of Accra in two days.",
       legs:[
-        { d:"Day 1 am", n:"Nkrumah Memorial Park, then Jamestown", p:"Start with independence, then walk into the oldest part of the city with a Bukom guide. Climb the lighthouse before you leave.", hop:"Tro-tro from Circle to Accra Central · GH₵ 5" },
-        { d:"Day 1 pm", n:"Makola, then Osu after dark", p:"Fabric and noise in the afternoon; kelewele, grilled tilapia and a band at Republic in the evening.", hop:"Bolt Central → Osu · GH₵ 30" },
-        { d:"Day 2 am", n:"National Museum and the Arts Centre", p:"Goldweights and stools in the morning, then bargain badly for a drum. Both are ten minutes from your bed.", hop:"Walk, 20 min" },
-        { d:"Day 2 pm", n:"Black Star Square, then Labadi", p:"Sunset at the arch, then the beach. If it is Sunday, the live band and the horses too.", hop:"Tro-tro to La · GH₵ 8" }
+        { d:"Day 1 am", n:"Nkrumah Memorial Park, then Jamestown", p:"Start at the park where independence was declared, then walk around the oldest part of the city with a guide from Bukom. Climb the lighthouse before you leave.", hop:"Tro-tro from Circle to Accra Central · GH₵ 5" },
+        { d:"Day 1 pm", n:"Makola, then Osu after dark", p:"Spend the afternoon in the market. In the evening, go to Osu for kelewele, grilled tilapia and a live band at Republic.", hop:"Bolt Central → Osu · GH₵ 30" },
+        { d:"Day 2 am", n:"National Museum and the Arts Centre", p:"See the goldweights and stools at the museum in the morning, then shop for a drum at the Arts Centre. Both are close to the hostel.", hop:"Walk, 20 min" },
+        { d:"Day 2 pm", n:"Black Star Square, then Labadi", p:"Watch the sunset at the arch, then go on to the beach. On Sundays there's a live band and horses too.", hop:"Tro-tro to La · GH₵ 8" }
       ] },
 
     { id:"r2", n:"The Coast Run", days:"4–5 days", cost:"≈ GH₵ 2,400", t:["roots","beach","wild"],
-      blurb:"The trip most people come to Ghana for: the castles, the canopy walkway, and then a surfboard to recover on. West along one road.",
+      blurb:"The most popular trip in Ghana: the castles, the canopy walkway and then a few days at the beach. It all runs west along one road.",
       legs:[
-        { d:"Day 1", n:"Accra → Cape Coast", p:"Morning coach. Stop at Assin Manso on the way, the river where people were washed before the final march. Arrive, sleep, don't do the castle today.", hop:"Coach from Kaneshie · GH₵ 60–100 · 4 hrs" },
-        { d:"Day 2", n:"Cape Coast Castle, then Elmina", p:"Be at the castle gate at nine. Afternoon in Elmina for St George's and the harbour full of canoes.", hop:"Shared taxi · GH₵ 10" },
-        { d:"Day 3", n:"Kakum at dawn", p:"First slot on the canopy walkway, back for lunch, then a taxi to Brenu beach to sit in the sea and stop thinking.", hop:"Tro-tro to Abrafo · GH₵ 20" },
-        { d:"Day 4", n:"→ Busua", p:"West to Takoradi, then down to the surf town. Lesson in the afternoon, bonfire at night.", hop:"Coach + taxi · GH₵ 60 · 3 hrs" },
-        { d:"Day 5", n:"Busua, or push on", p:"Either surf all day and take the night coach back, or carry on to Nzulezu and the stilt village.", hop:"Coach Takoradi → Accra · GH₵ 100" }
+        { d:"Day 1", n:"Accra → Cape Coast", p:"Take a morning coach. Stop at Assin Manso on the way, the river where enslaved people were bathed before the march to the coast. Check in and rest. Save the castle for tomorrow.", hop:"Coach from Kaneshie · GH₵ 60–100 · 4 hrs" },
+        { d:"Day 2", n:"Cape Coast Castle, then Elmina", p:"Be at the castle gate at nine. Spend the afternoon in Elmina, seeing St George's Castle and the harbour full of canoes.", hop:"Shared taxi · GH₵ 10" },
+        { d:"Day 3", n:"Kakum, early", p:"Take the first slot on the canopy walkway and be back for lunch. Then take a taxi to Brenu beach and relax in the sea.", hop:"Tro-tro to Abrafo · GH₵ 20" },
+        { d:"Day 4", n:"→ Busua", p:"Travel west to Takoradi, then down to the surf town. Have a lesson in the afternoon and join the bonfire at night.", hop:"Coach + taxi · GH₵ 60 · 3 hrs" },
+        { d:"Day 5", n:"Busua, or push on", p:"You can surf all day and take the night coach back, or carry on to the stilt village at Nzulezu.", hop:"Coach Takoradi → Accra · GH₵ 100" }
       ] },
 
     { id:"r3", n:"The Volta Loop", days:"4–5 days", cost:"≈ GH₵ 1,900", t:["hike","wild","chill"],
-      blurb:"Mountains, waterfalls and monkeys, in the greenest and least-visited corner of the country. The best route in Ghana for walking.",
+      blurb:"Mountains, waterfalls and monkeys in the greenest part of the country. Few tourists come here, and it's the best route in Ghana for walking.",
       legs:[
-        { d:"Day 1", n:"Accra → Ho", p:"Cross the Volta at Sogakope and climb into the hills. Ho is the base: market, museum, cold beer.", hop:"Tro-tro from Tudu · GH₵ 40–60 · 3 hrs" },
-        { d:"Day 2", n:"Amedzofe", p:"Up to the highest village in Ghana. Mount Gemi before breakfast, Ote Falls after. Sleep up there in the cloud.", hop:"Tro-tro from Ho · GH₵ 20 · 1 hr" },
-        { d:"Day 3", n:"Tafi Atome → Hohoe", p:"Mona monkeys out of the trees and onto your arm, then north to Hohoe for the night.", hop:"Shared taxi · GH₵ 25" },
-        { d:"Day 4", n:"Wli Falls, both of them", p:"Upper falls in the morning, two hard hours over the ridge. Lower falls and the bats in the afternoon.", hop:"Shared taxi to Wli · GH₵ 15" },
-        { d:"Day 5", n:"Afadjato, then home", p:"Ghana's highest mountain at first light, Tagbo Falls to wash it off, then the long ride back to Circle.", hop:"Tro-tro Hohoe → Accra · GH₵ 70 · 5 hrs" }
+        { d:"Day 1", n:"Accra → Ho", p:"Cross the Volta at Sogakope and head up into the hills. Ho is your base. It has a market, a museum and cold beer.", hop:"Tro-tro from Tudu · GH₵ 40–60 · 3 hrs" },
+        { d:"Day 2", n:"Amedzofe", p:"Go up to the highest village in Ghana. Climb Mount Gemi before breakfast and visit Ote Falls afterwards. Stay the night up there.", hop:"Tro-tro from Ho · GH₵ 20 · 1 hr" },
+        { d:"Day 3", n:"Tafi Atome → Hohoe", p:"Feed the mona monkeys in the morning, then travel north to Hohoe for the night.", hop:"Shared taxi · GH₵ 25" },
+        { d:"Day 4", n:"Wli Falls, upper and lower", p:"Do the upper falls in the morning. It's two hard hours over the ridge. See the lower falls and the bats in the afternoon.", hop:"Shared taxi to Wli · GH₵ 15" },
+        { d:"Day 5", n:"Afadjato, then home", p:"Climb Ghana's highest mountain early, cool off at Tagbo Falls, then take the long ride back to Circle.", hop:"Tro-tro Hohoe → Accra · GH₵ 70 · 5 hrs" }
       ] },
 
     { id:"r4", n:"North Star", days:"7–8 days", cost:"≈ GH₵ 4,200", t:["wild","craft","roots"],
-      blurb:"Kumasi for the kingdom, Mole for the elephants, the Upper East for crocodiles and painted houses. The longest haul in this guide and the one people talk about afterwards.",
+      blurb:"Kumasi for the Asante kingdom, Mole for elephants, and the Upper East for crocodiles and painted houses. It's the longest trip in this guide and a real adventure.",
       legs:[
-        { d:"Day 1–2", n:"Kumasi", p:"Manhyia Palace and Kejetia market on the first day. Bonwire for kente and Ntonso for adinkra on the second: weave a strip, stamp a cloth.", hop:"Coach from Circle · GH₵ 120–200 · 5 hrs" },
-        { d:"Day 3", n:"Kumasi → Mole", p:"North through Kintampo. Break the journey at the falls if you can bear to.", hop:"Bus via Tamale or Damongo · 8–10 hrs" },
-        { d:"Day 4–5", n:"Mole National Park", p:"Two mornings on foot with a ranger. Elephants at the waterhole from the pool in between. Mognori canoe and Larabanga mosque on the second afternoon.", hop:"Park gate · GH₵ 250 for fees and walks" },
-        { d:"Day 6", n:"→ Bolgatanga", p:"East and north to the Upper East. Baskets in the craft market and a smock made to measure.", hop:"Bus via Tamale · 6 hrs" },
-        { d:"Day 7", n:"Paga and Sirigu", p:"Sit behind a sacred crocodile in the morning, paint a wall with the women of Sirigu in the afternoon. Pikworo slave camp if there is time.", hop:"Shared taxi · GH₵ 25" },
-        { d:"Day 8", n:"Home", p:"Fly Tamale to Accra in an hour, or take the overnight coach and save the money for a fortnight of beer.", hop:"Flight GH₵ 700–1,200 · coach GH₵ 220" }
+        { d:"Day 1–2", n:"Kumasi", p:"Visit Manhyia Palace and Kejetia market on the first day. On the second day, go to Bonwire for kente and Ntonso for adinkra. You can try weaving and stamp your own cloth.", hop:"Coach from Circle · GH₵ 120–200 · 5 hrs" },
+        { d:"Day 3", n:"Kumasi → Mole", p:"Travel north through Kintampo. Stop at the falls if you want a break from the bus.", hop:"Bus via Tamale or Damongo · 8–10 hrs" },
+        { d:"Day 4–5", n:"Mole National Park", p:"Do a walking safari with a ranger on both mornings. In between, you can watch elephants at the waterhole from the pool. On the second afternoon, take the Mognori canoe trip and see Larabanga mosque.", hop:"Park gate · GH₵ 250 for fees and walks" },
+        { d:"Day 6", n:"→ Bolgatanga", p:"Travel east and north to the Upper East. Buy baskets in the craft market and have a smock made to fit you.", hop:"Bus via Tamale · 6 hrs" },
+        { d:"Day 7", n:"Paga and Sirigu", p:"Sit behind a sacred crocodile in the morning, then paint a wall with the women of Sirigu in the afternoon. Visit Pikworo slave camp if you have time.", hop:"Shared taxi · GH₵ 25" },
+        { d:"Day 8", n:"Home", p:"Fly from Tamale to Accra in an hour, or save money and take the overnight coach.", hop:"Flight GH₵ 700–1,200 · coach GH₵ 220" }
       ] },
 
     { id:"r5", n:"Sand and Nothing Else", days:"4 days", cost:"≈ GH₵ 1,400", t:["beach","chill","wild"],
-      blurb:"For anyone who has been travelling too hard. Two stretches of coast east of the city, a hammock, and no early starts.",
+      blurb:"A slow trip for when you need a rest. Two quiet stretches of coast east of Accra, with hammocks and no early starts.",
       legs:[
-        { d:"Day 1–2", n:"Ada Foah", p:"East to the mouth of the Volta. Kayak the mangroves, take a canoe to a sand island, and sleep on a spit with the river on one side and the ocean on the other.", hop:"Tro-tro from Tudu · GH₵ 40 · 3 hrs" },
-        { d:"Day 3", n:"Dzita", p:"Further along the coast to a lodge with nothing around it, fishermen singing at dawn, and no road noise at all.", hop:"Tro-tro along the coast road · GH₵ 20" },
-        { d:"Day 4", n:"Back, slowly", p:"The coast road home, or carry on to Keta for the lagoon, the birds, and the fort the sea is steadily eating.", hop:"Tro-tro → Accra · GH₵ 50" }
+        { d:"Day 1–2", n:"Ada Foah", p:"Head east to the mouth of the Volta. Kayak through the mangroves, take a canoe to a sand island, and sleep on a sandbar between the river and the ocean.", hop:"Tro-tro from Tudu · GH₵ 40 · 3 hrs" },
+        { d:"Day 3", n:"Dzita", p:"Carry on along the coast to a quiet lodge with nothing around it. You'll hear the fishermen singing at dawn.", hop:"Tro-tro along the coast road · GH₵ 20" },
+        { d:"Day 4", n:"Back to Accra", p:"Take the coast road home, or carry on to Keta to see the lagoon, the birds and the fort that the sea is slowly washing away.", hop:"Tro-tro → Accra · GH₵ 50" }
       ] },
 
     { id:"r6", n:"The Whole Thing", days:"16 days", cost:"≈ GH₵ 8,500", t:["roots","wild","craft","beach","hike"],
-      blurb:"Two weeks and a bit, going anticlockwise: coast, forest, kingdom, savannah, mountains, home. This is the full circuit and it does not have a wasted day in it.",
+      blurb:"About sixteen days, going round the whole country: the coast, the forest, Kumasi, the north, the Volta hills and back to Accra.",
       legs:[
-        { d:"Day 1–2", n:"Accra", p:"Nkrumah, Jamestown, Makola, Osu. Get your SIM, get your cash, get used to the heat.", hop:"On foot and by tro-tro" },
-        { d:"Day 3–6", n:"The coast west", p:"Assin Manso, Cape Coast, Elmina, Kakum, then Busua for two nights of surf and Nzulezu for the stilt village.", hop:"Coach west · GH₵ 100" },
-        { d:"Day 7–9", n:"Kumasi", p:"North to the Asante kingdom. Manhyia, Kejetia, Bonwire, Ntonso, and Lake Bosomtwe for a day off.", hop:"Coach Takoradi → Kumasi · 6 hrs" },
-        { d:"Day 10–12", n:"Mole", p:"Up through Kintampo and Boabeng-Fiema. Two nights at the park, two morning walking safaris, Larabanga on the way out.", hop:"Bus north · 8 hrs" },
-        { d:"Day 13–14", n:"Upper East", p:"Bolgatanga, Paga crocodiles, Sirigu painted houses, Tongo Hills. Then fly or ride back south.", hop:"Bus + shared taxi" },
-        { d:"Day 15–16", n:"Volta, then home", p:"Cut east to Hohoe for Wli Falls and Afadjato, then the road back down to Circle and a last night in Osu.", hop:"Tro-tro Hohoe → Accra · 5 hrs" }
+        { d:"Day 1–2", n:"Accra", p:"See Nkrumah Memorial Park, Jamestown, Makola and Osu. Use these days to get a SIM card and cash, and to get used to the heat.", hop:"On foot and by tro-tro" },
+        { d:"Day 3–6", n:"The coast west", p:"Visit Assin Manso, Cape Coast, Elmina and Kakum. Then spend two nights surfing in Busua and see the stilt village at Nzulezu.", hop:"Coach west · GH₵ 100" },
+        { d:"Day 7–9", n:"Kumasi", p:"Travel north to the Asante kingdom. See Manhyia, Kejetia, Bonwire and Ntonso, and take a rest day at Lake Bosomtwe.", hop:"Coach Takoradi → Kumasi · 6 hrs" },
+        { d:"Day 10–12", n:"Mole", p:"Travel up through Kintampo and Boabeng-Fiema. Spend two nights at the park and do two morning walking safaris. See Larabanga on the way out.", hop:"Bus north · 8 hrs" },
+        { d:"Day 13–14", n:"Upper East", p:"See Bolgatanga, the Paga crocodiles, the painted houses at Sirigu and the Tongo Hills. Then fly or take the bus back south.", hop:"Bus + shared taxi" },
+        { d:"Day 15–16", n:"Volta, then home", p:"Go east to Hohoe for Wli Falls and Afadjato, then travel back down to Circle. Spend your last night in Osu.", hop:"Tro-tro Hohoe → Accra · 5 hrs" }
       ] }
   ];
 
@@ -1699,115 +1705,115 @@ table.cal tr.is-now .mon{font-weight:600}
     { g:"money", k:"Cash", c:"var(--gold-fill)", n:"Forex bureaux, Ring Road Central",
       a:"Ring Road Central, at the top of our street", lat:5.5690, lon:-0.2090,
       q:"forex bureau Ring Road Central Kokomlemle Accra", hrs:"Mon–Sat, roughly 8am to 5pm",
-      note:"The nearest cluster of licensed bureaux. Rates are chalked on the door, it is cash only, and a single clean $100 note gets a better rate than five twenties. Take your passport, count the money before you leave the counter, and keep the receipt." },
+      note:"The nearest group of licensed forex bureaux. The rates are written up at the door and they only take cash. You'll get a better rate for one clean $100 note than for five twenties. Bring your passport, count your money before you leave the counter and keep the receipt." },
 
     { g:"money", k:"Cash", c:"var(--gold-fill)", n:"Forex bureaux, Farrar Avenue",
       a:"Adabraka", lat:5.5620, lon:-0.2058,
       q:"forex bureau Farrar Avenue Adabraka Accra", hrs:"Mon–Sat office hours",
-      note:"A second run of bureaux fifteen minutes away, worth walking to if the Ring Road rate looks mean. Compare two before you change anything larger than a couple of hundred dollars." },
+      note:"More bureaux, about fifteen minutes' walk away. It's worth checking here if the Ring Road rates look low. Compare two places before you change a large amount." },
 
     { g:"money", k:"ATMs", c:"var(--gold-fill)", n:"Société Générale, Ring Road Central",
       a:"The head office, by ATTC", lat:5.571970, lon:-0.207784,
       q:"Société Générale Ghana Head Office Ring Road Central Accra",
       hrs:"Machines 24h, counters Mon–Fri 8.30am to 4pm",
-      note:"The closest machines to your bed and the first ones to try. The head office is the landmark and you cannot miss it. Foreign cards work. Say ATTC for this end of the road and any driver will know where you mean. Draw in daylight, use a machine set into a branch wall rather than one standing on its own, and put the money away before you step back onto the road instead of counting it there." },
+      note:"The closest ATMs to the hostel, so try these first. The head office is a big building and easy to find. Foreign cards work. If you're taking a taxi, say ATTC and the driver will know the area. Use the ATM in daylight, choose one that's built into the bank wall, and put your money away before you walk off." },
 
     { g:"money", k:"ATMs", c:"var(--gold-fill)", n:"Stanbic Bank, Ring Road Central",
-      a:"Pyramid House, further along the same road", lat:5.5730, lon:-0.2050,
+      a:"Pyramid House, a little further along the same road", lat:5.5730, lon:-0.2050,
       q:"Stanbic Bank Ring Road Central Accra",
       hrs:"Machines 24h, counters Mon–Fri 8.30am to 4pm",
-      note:"The second set on this road and the one to walk to when Société Générale is out of notes or will not take your card. Both happen, particularly at the end of the month and on Sunday evenings, so it is worth carrying a second address in your head. Same stretch, a few minutes further east, and Pyramid House is the building to look for. Foreign cards work here too." },
+      note:"The second set of ATMs on this road, a few minutes further east. Look for Pyramid House. Come here if Société Générale has run out of cash or won't take your card. That happens sometimes, mostly at the end of the month and on Sunday evenings. Foreign cards work here too." },
 
-    { g:"money", k:"ATMs", c:"var(--gold-fill)", n:"Machines on Oxford Street",
+    { g:"money", k:"ATMs", c:"var(--gold-fill)", n:"ATMs on Oxford Street",
       a:"Osu", lat:5.5570, lon:-0.1818,
-      q:"ATM Oxford Street Osu Accra", hrs:"24h, and the street is busy late",
-      note:"Useful because you are probably already there. Oxford Street is lit and populated well past midnight, which makes it one of the few places it is sensible to use a machine after dark. Stand with your back to the wall and take somebody with you." },
+      q:"ATM Oxford Street Osu Accra", hrs:"24 hours. The street stays busy late",
+      note:"Handy if you're already in Osu. Oxford Street is well lit and busy until after midnight, so it's one of the safer places to use an ATM at night. Go with a friend if you can." },
 
     { g:"money", k:"ATMs", c:"var(--gold-fill)", n:"Accra Mall",
       a:"Tetteh Quarshie interchange", lat:5.6208, lon:-0.1730,
       q:"Accra Mall ATM Tetteh Quarshie Accra", hrs:"Mall hours, roughly 9am to 9pm",
-      note:"The fallback when a card has been refused twice and you need it to work. Half a dozen banks under one air-conditioned roof, so if one machine will not take your card the next one probably will. Twenty minutes and about GH₵ 50 in a Bolt, which is worth it on the day you have no money at all." },
+      note:"A good backup if your card keeps getting refused. Several banks have ATMs here under one roof, so if one doesn't work you can try the next. It's about twenty minutes and GH₵ 50 by Bolt." },
 
-    { g:"money", k:"Cash", c:"var(--gold-fill)", n:"Bureaux on Oxford Street",
+    { g:"money", k:"Cash", c:"var(--gold-fill)", n:"Forex bureaux on Oxford Street",
       a:"Osu", lat:5.5566, lon:-0.1820,
-      q:"forex bureau Oxford Street Osu Accra", hrs:"Late, and many open Sundays",
-      note:"Only worth the trip if you need money outside office hours or at a weekend. Never change money with somebody who approaches you on the street: unlicensed dealing is illegal here, and the arithmetic will not be in your favour." },
+      q:"forex bureau Oxford Street Osu Accra", hrs:"Open late. Many open on Sundays",
+      note:"Useful if you need to change money in the evening or at the weekend. Please don't change money with people who approach you on the street. It's illegal, and you'll get a bad rate." },
 
-    { g:"money", k:"Know this", c:"var(--gold-fill)", n:"Before you stand at a machine",
-      a:"Applies to every ATM in the country", lat:5.5709, lon:-0.2074,
+    { g:"money", k:"Know this", c:"var(--gold-fill)", n:"Good to know about ATMs",
+      a:"This applies to every ATM in Ghana", lat:5.5709, lon:-0.2074,
       q:"", hrs:"", note_only:true,
-      note:"Most machines cap a single withdrawal at around GH₵ 2,000 to 4,000, and charge a fee on top of whatever your own bank takes, so draw larger amounts less often. If a machine offers to bill you in your home currency, say no and choose cedis: accepting is a conversion at their rate and it is a bad one. Machines run dry at month end and over long weekends. Tell your bank you are travelling before you fly, carry a second card from a different network, and keep enough cash that a refused card is an inconvenience rather than an emergency." },
+      note:"Most ATMs let you take out about GH₵ 2,000 to 4,000 at a time and charge a fee, on top of what your own bank charges. It's cheaper to take out more money less often. If the ATM offers to charge you in your home currency, say no and choose cedis, because their exchange rate is poor. ATMs often run out of cash at the end of the month and on long weekends. Tell your bank you're travelling, bring a second card if you have one, and keep some spare cash in case a card is refused." },
 
     { g:"care", k:"Walk-in doctor", c:"var(--green-fill)", n:"Franklyn Medical Centre",
       a:"Adabla Plaza, 3 Oroko Street, Kokomlemle", lat:5.5698, lon:-0.2136,
       q:"Franklyn Medical Centre Oroko Street Kokomlemle Accra", hrs:"Mon–Fri 8am to 4pm, weekends and holidays 8am to 1pm",
-      note:"The closest doctor to your bed, a few streets away. The right call for a fever, a stomach that will not settle, a malaria test, or something that needs cleaning and dressing. Anything worse than that, go to Ridge." },
+      note:"The closest doctor to the hostel, a few streets away. Go here for a fever, an upset stomach, a malaria test, or a cut that needs cleaning. For anything more serious, go to Ridge Hospital." },
 
     { g:"care", k:"Hospital", c:"var(--red-fill)", open24:true, n:"Entrance University Hospital",
       a:"19 Abele Road, Kokomlemle", lat:5.578663, lon:-0.209968,
       q:"Entrance University Hospital Abele Street Kokomlemle Accra", hrs:"Emergency line 054 961 3825",
-      note:"The nearest hospital to this building, ten minutes up the road and walkable in daylight. Private, so it is quick and you pay: bring a card and your insurance policy number. This is the sensible first call at night for anything that is more than a clinic case but not a catastrophe." },
+      note:"The nearest hospital to the hostel, about ten minutes' walk. It's private, so you'll be seen quickly but you have to pay. Bring a bank card and your insurance details. It's a good first choice at night if you need more than a clinic." },
 
     { g:"care", k:"Clinic", c:"var(--green-fill)", n:"Iran Clinic",
       a:"Kojo Thompson Road, Adabraka, by the overhead", lat:5.5650, lon:-0.2095,
-      q:"Iran Clinic Kojo Thompson Road Adabraka Accra", hrs:"Open daily and late. Ring before a middle-of-the-night run",
-      note:"A long-standing clinic ten minutes down the road, much nearer than Ridge and used to walk-ins. Good for a fever, a malaria test, a dressing or a drip. Published hours disagree on whether the emergency side runs all night, so telephone first if it is three in the morning: 030 222 2402." },
+      q:"Iran Clinic Kojo Thompson Road Adabraka Accra", hrs:"Open daily until late. Call first at night",
+      note:"A well-established clinic about ten minutes away, much closer than Ridge. You can walk in without an appointment. Good for a fever, a malaria test, a dressing or a drip. We're not sure it stays open all night, so call before you go very late: 030 222 2402." },
 
     { g:"care", k:"Hospital", c:"var(--red-fill)", open24:true, n:"Greater Accra Regional Hospital",
       a:"Castle Road, Ridge. Everyone calls it Ridge Hospital", lat:5.5595, lon:-0.2013,
       q:"Greater Accra Regional Hospital Ridge Accra", hrs:"Accident and emergency",
-      note:"The big public hospital, and one every driver in the city can find without being told twice. Not the nearest any more, but the one to give a taxi driver if somebody is badly hurt. Public, so unless you arrive urgent you will wait. Say Ridge Hospital, not the new name, or you will get a blank look." },
+      note:"The big public hospital. Every driver knows it as Ridge Hospital, so use that name. Go here if someone is badly hurt. It's a public hospital, so expect to wait unless it's urgent." },
 
     { g:"care", k:"Hospital", c:"var(--red-fill)", open24:true, n:"37 Military Hospital",
       a:"Liberation Road, at the 37 junction", lat:5.5860, lon:-0.1880,
-      q:"37 Military Hospital Accra", hrs:"Emergency department, and the pharmacy too",
-      note:"Open to civilians, and the most dependable emergency department in this half of Accra. Its pharmacy is open all night too, which makes this the answer at three in the morning when nothing else is." },
+      q:"37 Military Hospital Accra", hrs:"Emergency department and pharmacy",
+      note:"Open to civilians, with a reliable emergency department. The pharmacy is open all night too, which is useful when everything else is closed." },
 
     { g:"care", k:"Private", c:"var(--plum-fill)", open24:true, n:"Nyaho Medical Centre",
       a:"Airport Residential", lat:5.6005, lon:-0.1815,
-      q:"Nyaho Medical Centre Accra", hrs:"Emergency cover round the clock, clinics in the day",
-      note:"Fast, private and used to foreign patients and foreign insurers. Expensive by Ghanaian standards and cheap by yours. Bring a card and your policy number; most insurers will settle with them directly." },
+      q:"Nyaho Medical Centre Accra", hrs:"Emergency cover 24 hours. Clinics during the day",
+      note:"A fast private hospital that sees a lot of foreign patients. It costs more than other hospitals here. Bring a bank card and your insurance details. Many insurers pay them directly." },
 
     { g:"care", k:"Referral", c:"var(--red-fill)", open24:true, n:"Korle Bu Teaching Hospital",
       a:"Korle Bu", lat:5.5365, lon:-0.2290,
       q:"Korle Bu Teaching Hospital Accra", hrs:"",
-      note:"The national referral hospital. You do not choose to come here; you are sent, for something a smaller hospital cannot handle. Worth knowing the name so you recognise it if it is said to you." },
+      note:"The national referral hospital. Other hospitals send patients here for treatment they can't provide, so you wouldn't normally come here first." },
 
     { g:"care", k:"Sexual health", c:"var(--plum-fill)", n:"Marie Stopes, Kokomlemle",
       a:"Mensah Sarbah Road", lat:5.5685, lon:-0.2150,
       q:"Marie Stopes Kokomlemle Accra", hrs:"Weekday office hours",
-      note:"Contraception, testing and reproductive health, ten minutes away, discreet and used to visitors. Condoms are also sold in every pharmacy and most corner shops without anyone raising an eyebrow." },
+      note:"Contraception, testing and sexual health care, about ten minutes away. It's private and the staff are used to visitors. You can also buy condoms at any pharmacy and most corner shops." },
 
     { g:"chemist", k:"Chemist", c:"var(--teal-fill)", n:"Pharmacies on Ring Road Central",
       a:"Between our street and Circle", lat:5.5695, lon:-0.2085,
       q:"pharmacy Ring Road Central Kokomlemle Accra", hrs:"Most open 8am to 8pm or later",
-      note:"Several within a ten-minute walk. Ghanaian pharmacists are well trained and will sell you most things without a prescription, including antimalarials and rehydration salts. Describe the symptom rather than naming a brand from home; the brand here will be different and probably cheaper." },
+      note:"There are several within a ten-minute walk. Pharmacists in Ghana are well trained and can sell you most things without a prescription, including malaria tablets and rehydration salts. Tell them your symptoms instead of asking for a brand from home. The local brand will be different and usually cheaper." },
 
-    { g:"chemist", k:"Chemist", c:"var(--teal-fill)", open24:true, n:"The all-night counter at 37",
+    { g:"chemist", k:"Chemist", c:"var(--teal-fill)", open24:true, n:"24-hour pharmacy at 37 Military Hospital",
       a:"37 Military Hospital, Liberation Road", lat:5.5860, lon:-0.1880,
       q:"37 Military Hospital pharmacy Accra", hrs:"",
-      note:"When everything local has shut and somebody needs something tonight, this is where the taxi goes. Take cash." }
+      note:"If you need medicine at night and everything nearby is closed, take a taxi here. Bring cash." }
   ];
 
   var NEARBY_GROUPS = [
-    { k:"money",   n:"Cash and machines",     s:"Licensed bureaux and ATMs, nearest to the gate first" },
-    { k:"care",    n:"Doctors and hospitals", s:"Anything marked in red is open all night" },
-    { k:"chemist", n:"Chemists",              s:"Anything marked in red is open all night" }
+    { k:"money",   n:"Cash and ATMs",         s:"Licensed forex bureaux and ATMs, nearest to the hostel first" },
+    { k:"care",    n:"Doctors and hospitals", s:"Places marked in red are open 24 hours" },
+    { k:"chemist", n:"Chemists",              s:"Places marked in red are open 24 hours" }
   ];
 
   var MONTHS = [
-    { m:"January",   w:"Dry, hazy, harmattan off the Sahara. 24–33°C.", v:"good", e:"The clearest month. Best of the year for Mole, because the waterholes are the only water left. Accra is cheap and quiet again after December." },
-    { m:"February",  w:"Driest month. Hot and dusty in the north. 25–34°C.", v:"good", e:"Peak wildlife in the north, perfect coast weather. Ghana Chocolate Day on the 14th, and cocoa is worth taking seriously here." },
-    { m:"March",     w:"Heat builds. First storms in the south late in the month.", v:"mid", e:"Independence Day on the 6th. A full military parade at Black Star Square, and the whole country in red, gold and green." },
-    { m:"April",     w:"Rains arrive in the south. Hot, wet, green.", v:"mid", e:"Easter is the biggest domestic holiday of the year: Kwahu fills up, paragliders launch off Odweanoma, and Ada holds its regatta." },
-    { m:"May",       w:"Wettest stretch in the south. Downpours, then sun.", v:"wet", e:"Aboakyer in Winneba on the first Saturday, when two companies race to catch a live antelope. Waterfalls start running again." },
-    { m:"June",      w:"Peak rains on the coast. Cooler, grey, dramatic.", v:"wet", e:"The cheapest month to travel and the greenest to photograph. Roads in the far north get difficult." },
-    { m:"July",      w:"Rains ease in the south, wet in the north.", v:"mid", e:"Bakatue in Elmina on the first Tuesday. Panafest and Emancipation, the great homecoming festivals, run late July into August in Cape Coast." },
-    { m:"August",    w:"The little dry season. Cool, overcast, comfortable.", v:"good", e:"The best month for festivals: Emancipation Day on the 1st, Homowo among the Ga through the month, and Chale Wote taking over Jamestown for a weekend." },
-    { m:"September", w:"Short second rains in the south.", v:"mid", e:"Fetu Afahye in Cape Coast on the first Saturday, the biggest festival on the central coast. Damba in the north follows the Islamic calendar." },
-    { m:"October",   w:"Drying out. Everything is green. 24–32°C.", v:"good", e:"The best-value month in the country: waterfalls still full, rain nearly finished, and no crowds anywhere." },
-    { m:"November",  w:"Dry season proper begins. Warm and clear.", v:"good", e:"Arguably the best all-round month. Hogbetsotso at Anloga on the first Saturday, and turtle nesting starts on the western beaches." },
-    { m:"December",  w:"Dry, hot days, cooler nights, harmattan arriving.", v:"good", e:"Detty December: the diaspora comes home and Accra becomes one long party. Concerts, beach raves, everything booked out. Reserve everything weeks ahead." }
+    { m:"January",   w:"Dry and hazy, with harmattan dust from the Sahara. 24–33°C.", v:"good", e:"A great month for Mole, because animals gather at the few waterholes that are left. Accra is quieter and cheaper again after December." },
+    { m:"February",  w:"The driest month. Hot and dusty in the north. 25–34°C.", v:"good", e:"The best time to see wildlife in the north, and good beach weather on the coast. Ghana celebrates Chocolate Day on the 14th." },
+    { m:"March",     w:"Getting hotter. The first storms reach the south late in the month.", v:"mid", e:"Independence Day is on the 6th, with a big military parade at Black Star Square. You'll see red, gold and green everywhere." },
+    { m:"April",     w:"The rains start in the south. Hot, wet and green.", v:"mid", e:"Easter is the biggest holiday of the year. Kwahu fills up, paragliders fly from Odweanoma and Ada holds its regatta." },
+    { m:"May",       w:"The wettest time in the south. Heavy showers, then sun.", v:"wet", e:"The Aboakyer festival is in Winneba on the first Saturday, when two groups race to catch a live antelope. The waterfalls start flowing again." },
+    { m:"June",      w:"The heaviest rain on the coast. Cooler and grey.", v:"wet", e:"The cheapest month to travel, and everything is green. Roads in the far north can be difficult." },
+    { m:"July",      w:"Less rain in the south, more in the north.", v:"mid", e:"Bakatue is in Elmina on the first Tuesday. Panafest and Emancipation, the big homecoming festivals, run from late July into August in Cape Coast." },
+    { m:"August",    w:"A short dry spell. Cool, cloudy and comfortable.", v:"good", e:"The best month for festivals. Emancipation Day is on the 1st, the Ga celebrate Homowo through the month, and Chale Wote fills Jamestown for a weekend." },
+    { m:"September", w:"A second, shorter rainy season in the south.", v:"mid", e:"Fetu Afahye, the biggest festival on the central coast, is in Cape Coast on the first Saturday. The date of Damba in the north changes each year with the Islamic calendar." },
+    { m:"October",   w:"Drying out, and everything is green. 24–32°C.", v:"good", e:"A good-value month. The waterfalls are still full, the rain is nearly over and it isn't crowded." },
+    { m:"November",  w:"The dry season starts. Warm and clear.", v:"good", e:"One of the best months to visit. Hogbetsotso is at Anloga on the first Saturday, and turtles start nesting on the western beaches." },
+    { m:"December",  w:"Dry, with hot days and cooler nights. The harmattan starts.", v:"good", e:"Detty December. The diaspora comes home and Accra is full of concerts and beach parties. Everything gets booked up, so reserve weeks ahead." }
   ];
 
   /* --- Map geometry. Every coordinate below is real; the outlines are
@@ -1893,7 +1899,7 @@ table.cal tr.is-now .mon{font-weight:600}
   PLACES.forEach(function (p) {
     p.km = haversine(HOME, p);
     p.kmTxt = p.km < 1 ? Math.round(p.km * 1000) + " m" : Math.round(p.km) + " km";
-    p.reach = p.km < 1.2 ? "walk it" : p.km < 12 ? "short hop" : p.km < 60 ? "day trip" : p.km < 220 ? "half a day on the road" : "an expedition";
+    p.reach = p.km < 1.2 ? "walk it" : p.km < 12 ? "short hop" : p.km < 60 ? "day trip" : p.km < 220 ? "half a day on the road" : "a long trip";
   });
 
   NEARBY.forEach(function (x) {
@@ -1929,7 +1935,7 @@ table.cal tr.is-now .mon{font-weight:600}
      Say which is which rather than printing a bare number a guest has to guess
      at. Beds and food are never counted: they are sleeping in our beds. */
   function costTxt(p) {
-    if (!p.cost && !p.tr) return "free to get into, nothing to pay";
+    if (!p.cost && !p.tr) return "free, nothing to pay";
     if (!p.cost) return "GH₵ " + p.tr + " transport, no entry fee";
     if (!p.tr) return "GH₵ " + p.cost + " entry";
     return "GH₵ " + p.cost + " entry + GH₵ " + p.tr + " transport";
@@ -2140,7 +2146,7 @@ table.cal tr.is-now .mon{font-weight:600}
       '<div class="detail"' + (isOpen ? "" : " hidden") + '>' +
         '<p>' + p.why + '</p>' +
         '<div class="board"><b>Getting there from our gate</b>' + p.how +
-          '<span class="tip"><b>Chale,</b> ' + p.tip + '</span></div>' +
+          '<span class="tip"><b>Tip:</b> ' + p.tip + '</span></div>' +
         '<ul class="meta"><li>' + p.a + '</li><li>' + costTxt(p) + '</li><li>' + p.when + '</li></ul>' +
         weekStrip(p) +
         '<div class="place-actions">' +
@@ -2184,7 +2190,7 @@ table.cal tr.is-now .mon{font-weight:600}
     listOut.textContent = "";
     if (!list.length) {
       listOut.appendChild(el("div", "empty",
-        "Nothing matches that combination. Try fewer interests, or give yourself more days."));
+        "Nothing matches. Try picking fewer interests, or more days."));
       return;
     }
     /* With nothing chosen, seventy-odd cards is a wall. Open with the ones we
@@ -2475,8 +2481,8 @@ table.cal tr.is-now .mon{font-weight:600}
 
     $("#mapCount").innerHTML = "<b>" + shown + "</b> of " + PLACES.length + " showing";
     $("#mapCaption").textContent = S.view === "accra"
-      ? "Accra itself, at a scale where the pins separate. Coastline and roads are simplified; every pin sits on real coordinates. Day trips beyond the city are on the Ghana map."
-      : "All of Ghana. Dashed lines are the three roads out of Accra you will actually use: west to the castles, north to Kumasi and Mole, east to the Volta.";
+      ? "This map shows Accra. The coastline and roads are simplified, but every pin is in its real position. Day trips outside the city are on the Ghana map."
+      : "This map shows all of Ghana. The dashed lines are the three main roads out of Accra: west to the castles, north to Kumasi and Mole, and east to the Volta Region.";
   }
 
   /* Pointer position in map coordinates. The svg keeps its viewBox aspect
@@ -2625,7 +2631,7 @@ table.cal tr.is-now .mon{font-weight:600}
     if (!p) {
       box.style.removeProperty("--c");
       box.innerHTML = '<h3>Tap a pin</h3><p class="where">Or pick an interest above</p>' +
-        '<p>Every pin carries the fare, the station and the walking time from our gate.</p>';
+        '<p>Tap any pin to see what it costs and how to get there from our gate.</p>';
     } else {
       box.style.setProperty("--c", TAGC[p.t[0]]);
       var inTrip = S.trip.indexOf(p.id) > -1;
@@ -2633,7 +2639,7 @@ table.cal tr.is-now .mon{font-weight:600}
         '<p class="where">' + p.a + " · " + p.kmTxt + " away · " + p.reach + '</p>' +
         '<h3>' + p.n + '</h3>' +
         '<p>' + p.why + '</p>' +
-        '<div class="board"><b>Getting there</b>' + p.how + '<span class="tip"><b>Chale,</b> ' + p.tip + '</span></div>' +
+        '<div class="board"><b>Getting there</b>' + p.how + '<span class="tip"><b>Tip:</b> ' + p.tip + '</span></div>' +
         '<ul class="meta" style="margin-top:.8rem">' +
           '<li>' + timeTxt(p) + '</li><li>' + costTxt(p) + '</li><li>' + p.when + '</li></ul>' +
         weekStrip(p) +
@@ -2740,8 +2746,8 @@ table.cal tr.is-now .mon{font-weight:600}
         (d.via || !d.ph
           /* Some drivers would rather not have their number on a public page,
              which is their call to make, not ours. */
-          ? '<p class="viaus"><span><b>Ask reception.</b> This one would rather we passed the ' +
-            'number on than published it. Tell us when you want to go and we will put you in touch.</span></p>'
+          ? '<p class="viaus"><span><b>Ask reception.</b> This driver prefers that we give out the ' +
+            'number in person. Tell us when you want to go and we will put you in touch.</span></p>'
           : '<div class="dacts">' +
               '<a class="mini btn--primary js-dr" data-d="' + d.id + '" href="tel:' + d.ph.replace(/\s/g, "") + '">Call ' +
                 d.n.split(" ")[0] + '</a>' +
@@ -2759,8 +2765,8 @@ table.cal tr.is-now .mon{font-weight:600}
         : DRIVERS.filter(function (d) { return d.runs.indexOf(pick) > -1; });
       out.textContent = "";
       if (!list.length) {
-        out.appendChild(el("div", "empty", "None of ours does that run. Ask reception and we " +
-          "will find somebody who does."));
+        out.appendChild(el("div", "empty", "None of our drivers goes there regularly. Ask reception and we " +
+          "will find someone who does."));
         return;
       }
       list.forEach(function (d) { out.appendChild(card(d)); });
@@ -2810,8 +2816,8 @@ table.cal tr.is-now .mon{font-weight:600}
     d.innerHTML =
       '<summary><h3>' + r.n + '</h3><span class="days">' + r.days + '</span><span class="cost">' + r.cost + '</span></summary>' +
       '<div class="route-body"><p>' + r.blurb + '</p>' +
-      '<p class="cost-note">The <b>' + r.cost + '</b> is transport and entry fees for the whole ' +
-      'route. Beds and food are not in it.</p><ol class="legs">' +
+      '<p class="cost-note">The <b>' + r.cost + '</b> covers transport and entry fees for the whole ' +
+      'route. It does not include beds or food.</p><ol class="legs">' +
       r.legs.map(function (l) {
         return '<li><span class="day">' + l.d + '</span><div><strong>' + l.n + '</strong><p>' + l.p +
           '</p><span class="hop">' + l.hop + '</span></div></li>';
@@ -2833,7 +2839,7 @@ table.cal tr.is-now .mon{font-weight:600}
     }).filter(Boolean);
 
     if (!picked.length) {
-      host.appendChild(el("li", null, '<span class="n" style="font-family:var(--sans);font-size:.95rem;color:var(--ink-2)">Nothing on the list yet. Hit “Add to my trip” on anything above and it will collect here.</span>'));
+      host.appendChild(el("li", null, '<span class="n" style="font-family:var(--sans);font-size:.95rem;color:var(--ink-2)">Your list is empty. Tap “Add to my trip” on any place and it will show up here.</span>'));
     }
     picked.forEach(function (p) {
       var li = el("li");
@@ -2900,18 +2906,18 @@ table.cal tr.is-now .mon{font-weight:600}
     $("#clock").textContent = "Accra · " + days[dayN] + " " + hh + ":" + mm;
 
     var msg;
-    if (mon === 7 && date > 18) msg = "<b>Chale Wote weekend is close.</b> Jamestown fills with murals, sound systems and thirty thousand people. Ask reception for the exact dates.";
-    else if (mon === 11) msg = "<b>Detty December.</b> The diaspora is home, Accra is one long party, and everything worth booking is booking out. Book now, not tomorrow.";
-    else if (mon === 2 && date < 8) msg = "<b>Independence Day, 6 March.</b> Full parade at Black Star Square. Get there before eight.";
-    else if (hour < 9) msg = "Early. This is the hour to leave for <b>Kakum, Mole or Shai Hills</b>. Anything with animals in it is best before nine.";
-    else if (hour < 12) msg = "Good morning for <b>Makola, Kaneshie or the National Museum</b>. Get waakye on the way out of the gate.";
-    else if (dayN === 6 && hour >= 12 && hour < 15) msg = "<b>Saturday, just gone noon.</b> The Jamestown walking tour leaves the Community Theatre on High Street at 2pm. You can still make it.";
-    else if (dayN === 0 && hour >= 12 && hour < 19) msg = "<b>Sunday afternoon.</b> Labadi Beach has the live band, the horses and half of Accra out in its good clothes.";
-    else if (dayN === 2 && hour >= 17) msg = "<b>Tuesday.</b> Karaoke at Republic in Osu from about 8pm, and it is a great deal more fun than it sounds.";
-    else if (dayN === 5 && hour >= 15) msg = "<b>Friday.</b> Osu is the answer: karaoke at Zen Garden, bands at Bloom, and Kona running to five in the morning. Wear something Ghanaian; everyone else will be.";
-    else if (hour >= 18) msg = "Dark. <b>Kelewele</b> is on the corners now, Osu is warming up, and Circle at night is eleven minutes' walk away.";
-    else if (hour >= 15) msg = "Afternoon heat. Good hours for a <b>gallery, the Du Bois Centre or the Arts Centre</b>. All indoors, all close.";
-    else msg = "Middle of the day. Sit it out with a cold drink; Accra does not reward walking about at one in the afternoon.";
+    if (mon === 7 && date > 18) msg = "<b>The Chale Wote festival is coming up.</b> Jamestown fills with street art, music and very big crowds. Ask reception for the exact dates.";
+    else if (mon === 11) msg = "<b>It's Detty December.</b> Accra is very busy this month, with lots of parties and visitors from abroad, and things sell out quickly. Book early.";
+    else if (mon === 2 && date < 8) msg = "<b>Independence Day is on 6 March.</b> There's a big parade at Black Star Square. Get there before 8am.";
+    else if (hour < 9) msg = "It's early, which is the best time to set off for <b>Kakum, Mole or Shai Hills</b>. Wildlife is easiest to see in the early morning.";
+    else if (hour < 12) msg = "This morning is a good time for <b>Makola, Kaneshie or the National Museum</b>. You can pick up waakye on your way out.";
+    else if (dayN === 6 && hour >= 12 && hour < 15) msg = "<b>It's Saturday.</b> The Jamestown walking tour leaves the Community Theatre on High Street at 2pm, and you still have time to get there.";
+    else if (dayN === 0 && hour >= 12 && hour < 19) msg = "<b>It's Sunday afternoon.</b> Labadi Beach has a live band and horse rides today, and lots of people from Accra go.";
+    else if (dayN === 2 && hour >= 17) msg = "<b>It's Tuesday.</b> There's karaoke at Republic in Osu from about 8pm, and it's a fun night.";
+    else if (dayN === 5 && hour >= 15) msg = "<b>It's Friday.</b> Osu is the place to go tonight. There's karaoke at Zen Garden, live bands at Bloom, and Kona stays open until 5am. Lots of people wear Ghanaian fabric on Fridays, so you can too.";
+    else if (hour >= 18) msg = "It's evening. <b>Kelewele</b> sellers are out now, Osu is getting busy, and the night market at Circle is eleven minutes' walk away.";
+    else if (hour >= 15) msg = "It's a hot afternoon, so it's a good time for <b>a gallery, the Du Bois Centre or the Arts Centre</b>. They're all close by and out of the sun.";
+    else msg = "It's the hottest part of the day. It's a good time to rest with a cold drink and go out again later in the afternoon.";
     var on = [];
     PLACES.forEach(function (pl) {
       if (!pl.week) return;
@@ -2964,7 +2970,7 @@ table.cal tr.is-now .mon{font-weight:600}
       var open = box.hidden;
       box.hidden = !open;
       btn.setAttribute("aria-expanded", String(open));
-      btn.textContent = open ? "Hide" : "How long have you got?";
+      btn.textContent = open ? "Hide" : "How much time do you have?";
     });
   })();
 
@@ -2995,10 +3001,32 @@ table.cal tr.is-now .mon{font-weight:600}
     var span = S.days === 1 ? "a single day" : S.days + " days";
     $("#pickReadout").textContent = S.tags.length
       ? v.length + (v.length === 1 ? " place matches" : " places match") + " what you picked"
-      : v.length + " places fit " + span + ", our pick first";
+      : v.length + " places fit " + span + ", our top picks first";
     $("#clearBtn").hidden = !S.tags.length;
     renderList(); renderMap(); renderTrip(); renderBar(); renderRatings();
   }
+    /* --- Offline ---------------------------------------------------------- */
+  /* Everything the guide needs is inside this one page, so it carries on
+     working with no signal. The service worker keeps a copy on the phone so
+     that reopening the guide with no signal works too. */
+  function offlineState() {
+    var box = $("#offline"); if (!box) return;
+    var off = navigator.onLine === false;
+    box.classList.toggle("is-off", off);
+    $("#offlineLead").textContent = off ? "You're offline." : "Works offline.";
+    $("#offlineMsg").textContent = off
+      ? "The guide still works. Only the links to Maps, WhatsApp and booking need internet."
+      : "Once this page has loaded, you can use it without internet or data.";
+  }
+  window.addEventListener("online", offlineState);
+  window.addEventListener("offline", offlineState);
+  offlineState();
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
+  }
+
   var countEl = document.getElementById("countPlaces");
   if (countEl) countEl.textContent = PLACES.length;
   var countR = document.getElementById("countRoutes");
